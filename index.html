@@ -99,7 +99,7 @@
           <span>SURVIVAL PROTOCOL: 5 DOMAINS • 18 MODULES • 35 DIAGNOSTIC TRAPS</span>
         </div>
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-          One Exam. Three Braincells. <br class="hidden sm:inline" />
+          One Exam. Five Braincells. <br class="hidden sm:inline" />
           <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">Zero Excuses Left.</span>
         </h1>
         <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -112,13 +112,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-users-gear text-blue-400"></i>
-            <h2 class="font-extrabold text-sm sm:text-base uppercase tracking-wider text-slate-200">Choose Your Examinee Character (The 3-Man Squad)</h2>
+            <h2 class="font-extrabold text-sm sm:text-base uppercase tracking-wider text-slate-200">Choose Your Examinee Character (The 5-Man Squad)</h2>
           </div>
           <span class="text-xs font-mono text-slate-400">Click a card to lock in your active profile</span>
         </div>
 
-        <!-- 3 Member Cards Grid -->
-        <div id="member-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 5 Member Cards Grid (3-column top row + balanced centered bottom row on desktop) -->
+        <div id="member-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
           <!-- Populated dynamically from TEAM_MEMBERS array -->
         </div>
       </div>
@@ -151,7 +151,7 @@
 
     <!-- Landing Footer -->
     <footer class="relative z-10 border-t border-slate-900 py-4 px-4 text-center text-xs font-mono text-slate-500">
-      Built for TOPCIT 2026 Survival • Squad Roster: Maslian • De Guzman • Lopez • Powered by Caffeine & LocalStorage
+      Built for TOPCIT 2026 Survival • 5-Member Squad: Maslian • De Guzman • Lopez • Lapena • Pascua • Powered by Caffeine & LocalStorage
     </footer>
   </div>
 
@@ -567,7 +567,7 @@
 
   <script>
     /* ============================================================================
-       0. SQUAD ROSTER DATA (LANDING PAGE CHARACTER PROFILES)
+       0. SQUAD ROSTER DATA (LANDING PAGE CHARACTER PROFILES - 5 MEMBERS)
     ============================================================================ */
     const TEAM_MEMBERS = [
       {
@@ -620,6 +620,40 @@
         accent: "from-emerald-500 to-teal-600",
         ring: "border-emerald-500 shadow-emerald-500/20",
         tagBg: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
+      },
+      {
+        id: "lapena",
+        name: "Lapena, Kirk",
+        initials: "KL",
+        badge: "CLASS: EVM & AGILE WARLORD",
+        role: "Critical-Path Calculator & Sprint Velocity Alchemist",
+        bio: "Calculates CPI, SPI, and PERT formulas faster than a project scope creeps. Turns chaotic group cramming sessions into structured Scrum sprints with zero slack.",
+        signatureMove: '"According to the Critical Path, we have 0 float."',
+        stats: [
+          { label: "IT Business & EVM", val: 96 },
+          { label: "Scope Creep Resistance", val: 93 },
+          { label: "Procrastination", val: 14 }
+        ],
+        accent: "from-amber-500 to-orange-600",
+        ring: "border-amber-500 shadow-amber-500/20",
+        tagBg: "bg-amber-500/20 text-amber-300 border-amber-400/30"
+      },
+      {
+        id: "pascua",
+        name: "Pascua, Juan Andre",
+        initials: "JP",
+        badge: "CLASS: CLOUD & KERNEL PALADIN",
+        role: "Concurrency Tank & Edge-Case Eliminator",
+        bio: "Spots race conditions, deadlocks, and off-by-one loops from a mile away. Keeps the squad's sanity at 99.99% SLA uptime even during integrative case scenarios.",
+        signatureMove: '"SELECT * FROM brain WHERE exam_ready = TRUE;"',
+        stats: [
+          { label: "Integrative Problem Solving", val: 95 },
+          { label: "SLA Uptime", val: 99 },
+          { label: "Panic Under Timer", val: 9 }
+        ],
+        accent: "from-cyan-500 to-sky-600",
+        ring: "border-cyan-500 shadow-cyan-500/20",
+        tagBg: "bg-cyan-500/20 text-cyan-300 border-cyan-400/30"
       }
     ];
 
@@ -2155,11 +2189,16 @@ WHERE order_date &gt;= '2026-12-08 00:00:00' AND order_date &lt; '2026-12-09 00:
       const grid = document.getElementById('member-cards-grid');
       if (!grid) return;
 
-      grid.innerHTML = TEAM_MEMBERS.map(m => {
+      grid.innerHTML = TEAM_MEMBERS.map((m, idx) => {
         const isSelected = m.id === state.activeMemberId;
+        // On 6-col desktop grid: first 3 cards span 2 cols each; cards 4 & 5 span 2 cols and center nicely
+        let gridSpanClass = 'lg:col-span-2';
+        if (idx === 3) gridSpanClass = 'lg:col-span-2 lg:col-start-2';
+        if (idx === 4) gridSpanClass = 'lg:col-span-2 lg:col-start-4';
+
         return `
           <div onclick="selectSquadMember('${m.id}', false)"
-            class="member-card cursor-pointer rounded-2xl bg-slate-900/90 backdrop-blur-xs border-2 ${isSelected ? m.ring + ' shadow-xl' : 'border-slate-800 hover:border-slate-600'} p-6 flex flex-col justify-between transition-all">
+            class="${gridSpanClass} member-card cursor-pointer rounded-2xl bg-slate-900/90 backdrop-blur-xs border-2 ${isSelected ? m.ring + ' shadow-xl' : 'border-slate-800 hover:border-slate-600'} p-6 flex flex-col justify-between transition-all">
             <div class="space-y-4">
               <!-- Card Top Header -->
               <div class="flex items-start justify-between gap-3">
